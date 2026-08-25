@@ -21,6 +21,12 @@ const PORT = 3000;
 app.use(express.json({ limit: "50mb" }));
 app.use(express.urlencoded({ limit: "50mb", extended: true }));
 
+// Helper function to safely parse and return JSON
+const sendSafeJson = (res: express.Response, statusCode: number, data: any) => {
+  res.setHeader("Content-Type", "application/json");
+  return res.status(statusCode).send(JSON.stringify(data));
+};
+
 // Lazy initializer for Google GenAI client to prevent startup crashes if API key is missing
 let aiClient: GoogleGenAI | null = null;
 
@@ -228,16 +234,29 @@ ${textData}`
       throw new Error("Gemini returned an empty response. The PDF layout or scanning might be unreadable.");
     }
 
-    const parsedData = JSON.parse(text);
+    let parsedData: any = {};
+    try {
+      parsedData = JSON.parse(text);
+    } catch (parseErr: any) {
+      console.error("[StatementAI Server] JSON parse error on Gemini output:", parseErr);
+      // Attempt regex extraction of JSON object if wrapped in markdown fences
+      const jsonMatch = text.match(/\{[\s\S]*\}/);
+      if (jsonMatch) {
+        parsedData = JSON.parse(jsonMatch[0]);
+      } else {
+        throw new Error("Could not parse extracted statement structure as valid JSON.");
+      }
+    }
+
     console.log(`[StatementAI Server] Extraction successful! Extracted ${parsedData.transactions?.length || 0} transactions.`);
     
-    return res.json({
+    return sendSafeJson(res, 200, {
       success: true,
       data: parsedData,
     });
   } catch (error: any) {
     console.error("[StatementAI Server] Conversion Error:", error);
-    return res.status(500).json({
+    return sendSafeJson(res, 500, {
       success: false,
       error: error.message || "An unexpected error occurred during bank statement parsing.",
     });
@@ -299,13 +318,13 @@ Provide the executive financial review:`;
       },
     });
 
-    return res.json({
+    return sendSafeJson(res, 200, {
       success: true,
       text: result.text || "No insights could be generated. This statement appears structurally balanced and clear."
     });
   } catch (error: any) {
     console.error("[StatementAI Server] Insights Error:", error);
-    return res.status(500).json({
+    return sendSafeJson(res, 500, {
       success: false,
       error: error.message || "An unexpected error occurred during insights generation.",
     });
@@ -331,7 +350,7 @@ app.post("/api/chat-statement", async (req, res) => {
   try {
     const { history, summary, transactions, message } = req.body;
     if (!summary || !transactions || !message) {
-      return res.status(400).json({
+      return sendSafeJson(res, 400, {
         success: false,
         error: "Missing statement context summary, transactions, or new user message.",
       });
@@ -393,14 +412,14 @@ Answer the question precisely:`;
       }
     });
 
-    return res.json({
+    return sendSafeJson(res, 200, {
       success: true,
       text: result.text || "I was unable to analyze that. Please rephrase your question."
     });
 
   } catch (error: any) {
     console.error("[StatementAI Server] Chat Error:", error);
-    return res.status(500).json({
+    return sendSafeJson(res, 500, {
       success: false,
       error: error.message || "An unexpected error occurred during chat reasoning.",
     });
@@ -419,7 +438,7 @@ app.post("/api/v2/convert", async (req, res) => {
       message: "API key authentication failed: invalid or missing 'x-api-key' header.",
       user: "REST API Client"
     });
-    return res.status(401).json({
+    return sendSafeJson(res, 401, {
       success: false,
       error: "Unauthorized: Invalid or missing 'x-api-key' header. Please generate an API Key in the Developer API panel.",
     });
@@ -430,7 +449,7 @@ app.post("/api/v2/convert", async (req, res) => {
     // Reuse original conversion logic
     const { textData, base64Data, mimeType, fileName } = req.body;
     if (!textData && (!base64Data || !mimeType)) {
-      return res.status(400).json({
+      return sendSafeJson(res, 400, {
         success: false,
         error: "Missing textData or base64Data/mimeType in request body.",
       });
@@ -492,9 +511,16 @@ app.post("/api/v2/convert", async (req, res) => {
       },
     });
 
-    const parsedData = JSON.parse(result.text || "{}");
+    let parsedData: any = {};
+    try {
+      parsedData = JSON.parse(result.text || "{}");
+    } catch {
+      const jsonMatch = (result.text || "").match(/\{[\s\S]*\}/);
+      parsedData = jsonMatch ? JSON.parse(jsonMatch[0]) : {};
+    }
+
     serverStats.successfulConversions++;
-    return res.json({
+    return sendSafeJson(res, 200, {
       success: true,
       data: parsedData,
     });
@@ -508,7 +534,7 @@ app.post("/api/v2/convert", async (req, res) => {
       message: `REST API Parsing failure: ${error.message}`,
       user: `API Key ${apiKey.substring(0, 10)}...`
     });
-    return res.status(500).json({
+    return sendSafeJson(res, 500, {
       success: false,
       error: error.message || "REST API Conversion Error",
     });
@@ -517,12 +543,32 @@ app.post("/api/v2/convert", async (req, res) => {
 
 // Admin Dashboard stats endpoint
 app.get("/api/admin/metrics", (req, res) => {
-  return res.json({
+  return sendSafeJson(res, 200, {
     success: true,
     stats: {
       ...serverStats,
       liveSessionsCount: Math.floor(Math.random() * 3) + 4 // dynamic active server websocket count simulation
     }
+  });
+});
+
+// Explicit 404 handler for API routes to prevent HTML falling through to JSON consumers
+app.all("/api/*", (req, res) => {
+  return sendSafeJson(res, 404, {
+    success: false,
+    error: `Endpoint '${req.method} ${req.originalUrl}' not found.`
+  });
+});
+
+// Global error handler for uncaught body-parser or route exceptions to ensure valid JSON response
+app.use((err: any, req: express.Request, res: express.Response, next: express.NextFunction) => {
+  if (res.headersSent) {
+    return next(err);
+  }
+  console.error("[StatementAI Server] Uncaught exception:", err);
+  return sendSafeJson(res, err.status || 500, {
+    success: false,
+    error: err.message || "An unexpected server error occurred."
   });
 });
 

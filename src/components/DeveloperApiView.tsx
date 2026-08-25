@@ -107,9 +107,16 @@ export default function DeveloperApiView() {
         })
       });
 
-      const result = await res.json();
-      if (!res.ok) {
-        throw new Error(result.error || 'Gateway returned an HTTP authorization/parsing failure.');
+      let result: any = null;
+      try {
+        const text = await res.text();
+        result = text ? JSON.parse(text) : null;
+      } catch (parseErr) {
+        result = { success: false, error: 'Malformed JSON response from REST API gateway.' };
+      }
+
+      if (!res.ok || !result || !result.success) {
+        throw new Error((result && result.error) || 'Gateway returned an HTTP authorization/parsing failure.');
       }
       setApiResponse(result);
 

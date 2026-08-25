@@ -31,12 +31,18 @@ export default function AdminDashboardView() {
     try {
       setLoading(true);
       const res = await fetch('/api/admin/metrics');
-      if (!res.ok) throw new Error('Failed to fetch server metrics.');
-      const data = await res.json();
-      if (data.success) {
+      let data: any = null;
+      try {
+        const text = await res.text();
+        data = text ? JSON.parse(text) : null;
+      } catch (parseErr) {
+        data = { success: false, error: 'Malformed telemetry metrics response.' };
+      }
+
+      if (res.ok && data && data.success) {
         setMetrics(data.stats);
       } else {
-        throw new Error(data.error || 'Server rejected request.');
+        throw new Error((data && data.error) || 'Failed to fetch server metrics.');
       }
     } catch (err: any) {
       console.error(err);

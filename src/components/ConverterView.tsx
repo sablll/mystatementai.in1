@@ -397,9 +397,16 @@ Ask me any natural language questions about your expenditures, category splits, 
         })
       });
 
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Server refused or timed out while analyzing statement data.');
+      let result: any = null;
+      try {
+        const text = await response.text();
+        result = text ? JSON.parse(text) : null;
+      } catch (parseErr) {
+        result = { success: false, error: 'Malformed response received from analysis server.' };
+      }
+
+      if (!response.ok || !result || !result.success) {
+        throw new Error((result && result.error) || 'Server refused or timed out while analyzing statement data.');
       }
 
       const assistantMsg: ChatMessage = {
@@ -461,9 +468,16 @@ Ask me any natural language questions about your expenditures, category splits, 
         })
       });
 
-      const result = await response.json();
-      if (!response.ok || !result.success) {
-        throw new Error(result.error || 'Server refused or timed out while analyzing statement data.');
+      let result: any = null;
+      try {
+        const text = await response.text();
+        result = text ? JSON.parse(text) : null;
+      } catch (parseErr) {
+        result = { success: false, error: 'Malformed response received from analysis server.' };
+      }
+
+      if (!response.ok || !result || !result.success) {
+        throw new Error((result && result.error) || 'Server refused or timed out while analyzing statement data.');
       }
 
       const assistantMsg: ChatMessage = {
@@ -671,9 +685,21 @@ Ask me any natural language questions about your expenditures, category splits, 
           }),
         });
 
-        const resultJson = await response.json();
-        if (!response.ok || !resultJson.success) {
-          throw new Error(resultJson.error || `Could not parse statement "${file.name}".`);
+        let resultJson: any = null;
+        try {
+          const responseText = await response.text();
+          if (responseText && responseText.trim().length > 0) {
+            resultJson = JSON.parse(responseText);
+          } else {
+            resultJson = { success: false, error: 'Empty response received from conversion server.' };
+          }
+        } catch (jsonErr: any) {
+          console.error("Failed to parse server response as JSON:", jsonErr);
+          resultJson = { success: false, error: `Invalid server response format (${response.status} ${response.statusText}).` };
+        }
+
+        if (!response.ok || !resultJson || !resultJson.success) {
+          throw new Error((resultJson && resultJson.error) || `Could not parse statement "${file.name}". Please check the file format or try a smaller section.`);
         }
 
         const statementData = resultJson.data;
@@ -1037,11 +1063,17 @@ Ask me any natural language questions about your expenditures, category splits, 
           transactions: transactions
         })
       });
-      const data = await response.json();
-      if (data.success) {
+      let data: any = null;
+      try {
+        const text = await response.text();
+        data = text ? JSON.parse(text) : null;
+      } catch (parseErr) {
+        data = { success: false, error: 'Malformed insights response.' };
+      }
+      if (data && data.success) {
         setAiAdvisoryText(data.text);
       } else {
-        throw new Error(data.error);
+        throw new Error(data?.error || 'Insights generation failed.');
       }
     } catch (err: any) {
       console.error("Advisory error:", err);
