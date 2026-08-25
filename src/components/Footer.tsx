@@ -30,6 +30,9 @@ export default function Footer({ setView }: FooterProps) {
               <span className="font-display font-bold text-lg tracking-tight text-white">
                 Statement<span className="text-blue-500">AI</span>
               </span>
+              <span className="bg-blue-500/20 text-blue-400 border border-blue-500/30 text-[10px] font-semibold px-2 py-0.5 rounded-full font-mono">
+                v2.0
+              </span>
             </div>
             <p className="text-sm text-slate-400 leading-relaxed">
               Convert any PDF bank statement into clean, perfectly structured Excel, CSV, or JSON spreadsheets in seconds. Powered by secure financial-layout AI.
@@ -161,7 +164,13 @@ export default function Footer({ setView }: FooterProps) {
 
         {/* Bottom Banner */}
         <div className="border-t border-slate-800 mt-12 pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500">
-          <p>© 2026 StatementAI Inc. All rights reserved.</p>
+          <div className="flex items-center space-x-2">
+            <p>© 2026 StatementAI Inc. All rights reserved.</p>
+            <span className="text-slate-600">•</span>
+            <span className="bg-slate-800 text-slate-400 border border-slate-700/60 text-[10px] font-medium px-2 py-0.5 rounded font-mono">
+              Version 2.0
+            </span>
+          </div>
           <div className="flex items-center space-x-1 mt-4 sm:mt-0">
             <span>Built with precision for flawless financial bookkeeping.</span>
           </div>
