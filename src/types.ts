@@ -58,6 +58,14 @@ export type ActiveView =
   | 'terms'
   | 'admin'
   | 'developer-api'
+  | 'bank-statement-converter'
+  | 'pdf-bank-statement-to-excel'
+  | 'bank-statement-to-excel'
+  | 'bank-statement-to-csv'
+  | 'bank-statement-to-json'
+  | 'scanned-statement-converter'
+  | 'password-protected-statement-converter'
+  | 'financial-statement-converter'
   | 'boa-to-excel'
   | 'free-pdf-converter';
 

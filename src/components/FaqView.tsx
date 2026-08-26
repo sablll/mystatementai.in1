@@ -3,10 +3,12 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { Search, ChevronDown, ChevronUp, HelpCircle, Mail, MessageSquare } from 'lucide-react';
 import { FAQS } from '../data/mockData';
 import { ActiveView } from '../types';
+import { updateSeoMetadata } from '../utils/seo';
+import SeoInternalLinks from './seo/SeoInternalLinks';
 
 interface FaqViewProps {
   setView: (view: ActiveView) => void;
@@ -15,6 +17,27 @@ interface FaqViewProps {
 export default function FaqView({ setView }: FaqViewProps) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeFaqId, setActiveFaqId] = useState<string | null>('faq-1');
+
+  useEffect(() => {
+    updateSeoMetadata({
+      title: 'Frequently Asked Questions | Bank Statement Conversion - StatementAI',
+      description: 'Find answers about PDF bank statement conversion, Excel/CSV formats, password security, OCR accuracy, and accounting software compatibility.',
+      canonicalPath: '/faq',
+      keywords: 'bank statement converter FAQ, PDF to Excel help, statement OCR accuracy, QuickBooks CSV import questions',
+      structuredData: {
+        '@context': 'https://schema.org',
+        '@type': 'FAQPage',
+        'mainEntity': FAQS.map(faq => ({
+          '@type': 'Question',
+          'name': faq.question,
+          'acceptedAnswer': {
+            '@type': 'Answer',
+            'text': faq.answer
+          }
+        }))
+      }
+    });
+  }, []);
 
   const filteredFaqs = FAQS.filter(faq => 
     faq.question.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -120,6 +143,9 @@ export default function FaqView({ setView }: FaqViewProps) {
           </button>
         </div>
       </div>
+
+      {/* Internal Links for SEO */}
+      <SeoInternalLinks currentView="faq" setView={setView} />
 
     </div>
   );

@@ -63,9 +63,18 @@ import {
 } from 'recharts';
 import { Transaction, BankStatementSummary, ChatMessage } from '../types';
 import { BANK_TEMPLATES, BankTemplate } from '../data/mockData';
+import { updateSeoMetadata } from '../utils/seo';
 import Markdown from 'react-markdown';
 
 export default function ConverterView() {
+  useEffect(() => {
+    updateSeoMetadata({
+      title: 'Online Bank Statement Converter Tool | Upload PDF to Excel, CSV - StatementAI',
+      description: 'Upload your bank statement PDF, scanned image, or encrypted statement to extract transactions directly into Excel, CSV, and JSON with automated reconciliation.',
+      canonicalPath: '/converter',
+      keywords: 'convert bank statement, upload PDF statement, PDF to Excel tool, statement spreadsheet parser'
+    });
+  }, []);
   // State for upload workflow
   const [isDragging, setIsDragging] = useState(false);
   const [uploadedFile, setUploadedFile] = useState<{ name: string; size: string } | null>(null);

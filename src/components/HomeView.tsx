@@ -22,12 +22,22 @@ import {
 } from 'lucide-react';
 import { ActiveView } from '../types';
 import { TESTIMONIALS } from '../data/mockData';
+import { updateSeoMetadata } from '../utils/seo';
+import SeoInternalLinks from './seo/SeoInternalLinks';
 
 interface HomeViewProps {
   setView: (view: ActiveView) => void;
 }
 
 export default function HomeView({ setView }: HomeViewProps) {
+  React.useEffect(() => {
+    updateSeoMetadata({
+      title: 'StatementAI | AI Bank Statement Converter to Excel, CSV & JSON',
+      description: 'Convert PDF bank statements to Excel, CSV, or JSON instantly with 99.5% accuracy. Secure, private, multi-currency statement conversion for accountants and businesses worldwide.',
+      canonicalPath: '/',
+      keywords: 'bank statement converter, PDF to Excel bank statement, bank statement to CSV, extract transactions from PDF, online statement converter'
+    });
+  }, []);
   // Advertisement Settings (Temporarily disabled - set to true to restore ads)
   const ENABLE_ADS = false;
   const bannerRef = React.useRef<HTMLDivElement>(null);
@@ -574,6 +584,10 @@ l.parentNode.insertBefore(s, l);
             </div>
           </div>
         </div>
+      </section>
+      {/* 8. Worldwide Conversion Solutions Internal Links */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <SeoInternalLinks currentView="home" setView={setView} />
       </section>
     </div>
   );

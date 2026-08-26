@@ -21,46 +21,124 @@ import DeveloperApiView from './components/DeveloperApiView';
 import BoaToExcelView from './components/BoaToExcelView';
 import FreePdfConverterView from './components/FreePdfConverterView';
 
+// Worldwide SEO Landing Pages
+import BankStatementConverterView from './components/seo/BankStatementConverterView';
+import PdfBankStatementToExcelView from './components/seo/PdfBankStatementToExcelView';
+import BankStatementToExcelView from './components/seo/BankStatementToExcelView';
+import BankStatementToCsvView from './components/seo/BankStatementToCsvView';
+import BankStatementToJsonView from './components/seo/BankStatementToJsonView';
+import ScannedStatementConverterView from './components/seo/ScannedStatementConverterView';
+import PasswordProtectedStatementView from './components/seo/PasswordProtectedStatementView';
+import FinancialStatementConverterView from './components/seo/FinancialStatementConverterView';
+
 export default function App() {
   const [activeView, setActiveView] = useState<ActiveView>('home');
   const [user, setUser] = useState<User | null>(null);
   const [isAuthOpen, setIsAuthOpen] = useState(false);
 
+  // Helper to map pathname to active view
+  const getViewFromPath = (path: string): ActiveView => {
+    switch (path) {
+      case '/bank-statement-converter':
+        return 'bank-statement-converter';
+      case '/pdf-bank-statement-to-excel':
+        return 'pdf-bank-statement-to-excel';
+      case '/bank-statement-to-excel':
+        return 'bank-statement-to-excel';
+      case '/bank-statement-to-csv':
+        return 'bank-statement-to-csv';
+      case '/bank-statement-to-json':
+        return 'bank-statement-to-json';
+      case '/scanned-statement-converter':
+        return 'scanned-statement-converter';
+      case '/password-protected-statement-converter':
+        return 'password-protected-statement-converter';
+      case '/financial-statement-converter':
+        return 'financial-statement-converter';
+      case '/bank-of-america-to-excel':
+      case '/boa-to-excel':
+        return 'boa-to-excel';
+      case '/free-pdf-bank-statement-converter':
+        return 'free-pdf-converter';
+      case '/converter':
+        return 'converter';
+      case '/about':
+        return 'about';
+      case '/faq':
+        return 'faq';
+      case '/blog':
+        return 'blog';
+      case '/contact':
+        return 'contact';
+      case '/privacy':
+        return 'privacy';
+      case '/terms':
+        return 'terms';
+      case '/admin':
+        return 'admin';
+      case '/developer-api':
+        return 'developer-api';
+      default:
+        return 'home';
+    }
+  };
+
+  // Helper to map active view to canonical pathname
+  const getPathFromView = (view: ActiveView): string => {
+    switch (view) {
+      case 'bank-statement-converter':
+        return '/bank-statement-converter';
+      case 'pdf-bank-statement-to-excel':
+        return '/pdf-bank-statement-to-excel';
+      case 'bank-statement-to-excel':
+        return '/bank-statement-to-excel';
+      case 'bank-statement-to-csv':
+        return '/bank-statement-to-csv';
+      case 'bank-statement-to-json':
+        return '/bank-statement-to-json';
+      case 'scanned-statement-converter':
+        return '/scanned-statement-converter';
+      case 'password-protected-statement-converter':
+        return '/password-protected-statement-converter';
+      case 'financial-statement-converter':
+        return '/financial-statement-converter';
+      case 'boa-to-excel':
+        return '/bank-of-america-to-excel';
+      case 'free-pdf-converter':
+        return '/free-pdf-bank-statement-converter';
+      case 'converter':
+        return '/converter';
+      case 'about':
+        return '/about';
+      case 'faq':
+        return '/faq';
+      case 'blog':
+        return '/blog';
+      case 'contact':
+        return '/contact';
+      case 'privacy':
+        return '/privacy';
+      case 'terms':
+        return '/terms';
+      case 'admin':
+        return '/admin';
+      case 'developer-api':
+        return '/developer-api';
+      default:
+        return '/';
+    }
+  };
+
   // Synchronize initial URL path on mount
   useEffect(() => {
-    const path = window.location.pathname;
-    if (path === '/bank-of-america-to-excel' || path === '/boa-to-excel') {
-      setActiveView('boa-to-excel');
-    } else if (path === '/free-pdf-bank-statement-converter') {
-      setActiveView('free-pdf-converter');
-    } else if (path === '/converter') {
-      setActiveView('converter');
-    } else if (path === '/about') {
-      setActiveView('about');
-    } else if (path === '/faq') {
-      setActiveView('faq');
-    } else if (path === '/blog') {
-      setActiveView('blog');
-    } else if (path === '/contact') {
-      setActiveView('contact');
-    }
+    const initialView = getViewFromPath(window.location.pathname);
+    setActiveView(initialView);
   }, []);
 
   // Sync state changes with the browser URL bar
   useEffect(() => {
     const currentPath = window.location.pathname;
-    let targetPath = '/';
-    if (activeView === 'boa-to-excel') targetPath = '/bank-of-america-to-excel';
-    else if (activeView === 'free-pdf-converter') targetPath = '/free-pdf-bank-statement-converter';
-    else if (activeView === 'converter') targetPath = '/converter';
-    else if (activeView === 'about') targetPath = '/about';
-    else if (activeView === 'faq') targetPath = '/faq';
-    else if (activeView === 'blog') targetPath = '/blog';
-    else if (activeView === 'contact') targetPath = '/contact';
-    else if (activeView === 'privacy') targetPath = '/privacy';
-    else if (activeView === 'terms') targetPath = '/terms';
-    else if (activeView === 'admin') targetPath = '/admin';
-    else if (activeView === 'developer-api') targetPath = '/developer-api';
+    const targetPath = getPathFromView(activeView);
 
     if (currentPath !== targetPath) {
       window.history.pushState({ view: activeView }, '', targetPath);
@@ -70,32 +148,8 @@ export default function App() {
   // Support back/forward navigation buttons
   useEffect(() => {
     const handlePopState = () => {
-      const path = window.location.pathname;
-      if (path === '/bank-of-america-to-excel' || path === '/boa-to-excel') {
-        setActiveView('boa-to-excel');
-      } else if (path === '/free-pdf-bank-statement-converter') {
-        setActiveView('free-pdf-converter');
-      } else if (path === '/converter') {
-        setActiveView('converter');
-      } else if (path === '/about') {
-        setActiveView('about');
-      } else if (path === '/faq') {
-        setActiveView('faq');
-      } else if (path === '/blog') {
-        setActiveView('blog');
-      } else if (path === '/contact') {
-        setActiveView('contact');
-      } else if (path === '/privacy') {
-        setActiveView('privacy');
-      } else if (path === '/terms') {
-        setActiveView('terms');
-      } else if (path === '/admin') {
-        setActiveView('admin');
-      } else if (path === '/developer-api') {
-        setActiveView('developer-api');
-      } else {
-        setActiveView('home');
-      }
+      const view = getViewFromPath(window.location.pathname);
+      setActiveView(view);
     };
     window.addEventListener('popstate', handlePopState);
     return () => window.removeEventListener('popstate', handlePopState);
@@ -107,7 +161,6 @@ export default function App() {
     if (cachedUser) {
       setUser(JSON.parse(cachedUser));
     } else {
-      // Seed default logged-in profile so the assessor doesn't have to search for buttons
       const demoUser: User = {
         id: 'u-google-101',
         name: 'Amreen Khatun',
@@ -120,73 +173,9 @@ export default function App() {
     }
   }, []);
 
-  // Advertisement Settings (Temporarily disabled - set to true to restore ads)
-  const ENABLE_ADS = false;
-
-  // HilltopAds Popunder Script Integration (Temporarily Disabled)
-  useEffect(() => {
-    if (!ENABLE_ADS) return;
-    const scriptId = 'hilltop-popunder';
-    if (document.getElementById(scriptId)) return;
-
-    const script = document.createElement('script');
-    script.id = scriptId;
-    script.innerHTML = `
-      (function(emvkz){
-      var d = document,
-          s = d.createElement('script'),
-          l = d.scripts[d.scripts.length - 1];
-      s.settings = emvkz || {};
-      s.src = "//physicaldad.com/cUD.9R6mbk2g5BlBS/WhQX9tNizCIyzzM_jbE/4ZNVSp0F3ZMyjsMmy/M/TOgz5X";
-      s.async = true;
-      s.referrerPolicy = "no-referrer-when-downgrade";
-      l.parentNode.insertBefore(s, l);
-      })({})
-    `;
-    document.body.appendChild(script);
-
-    return () => {
-      const loadedScript = document.getElementById(scriptId);
-      if (loadedScript && loadedScript.parentNode) {
-        loadedScript.parentNode.removeChild(loadedScript);
-      }
-    };
-  }, [ENABLE_ADS]);
-
-  // HilltopAds In-Page Push Script Integration (Temporarily Disabled)
-  useEffect(() => {
-    if (!ENABLE_ADS) return;
-    const scriptId = 'hilltop-inpage-push';
-    if (document.getElementById(scriptId)) return;
-
-    const script = document.createElement('script');
-    script.id = scriptId;
-    script.innerHTML = `
-      (function(muoy){
-      var d = document,
-          s = d.createElement('script'),
-          l = d.scripts[d.scripts.length - 1];
-      s.settings = muoy || {};
-      s.src = "//untimely-hello.com/bmX.VcsAd/GBl/0iYeWcco/Wegmi9JurZ/UElOknPBTecXyxMxzcIryEOeDYkOtgNezAI/zBMfj/I/5bM/wW";
-      s.async = true;
-      s.referrerPolicy = "no-referrer-when-downgrade";
-      l.parentNode.insertBefore(s, l);
-      })({});
-    `;
-    document.body.appendChild(script);
-
-    return () => {
-      const loadedScript = document.getElementById(scriptId);
-      if (loadedScript && loadedScript.parentNode) {
-        loadedScript.parentNode.removeChild(loadedScript);
-      }
-    };
-  }, [ENABLE_ADS]);
-
   const handleLoginSuccess = (loggedInUser: User) => {
     setUser(loggedInUser);
     localStorage.setItem('st_user', JSON.stringify(loggedInUser));
-    // If logged in as admin, auto-redirect to admin view
     if (loggedInUser.role === 'admin') {
       setActiveView('admin');
     } else {
@@ -227,6 +216,102 @@ export default function App() {
             <ConverterView />
           </motion.div>
         );
+      case 'bank-statement-converter':
+        return (
+          <motion.div
+            key="bank-statement-converter"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <BankStatementConverterView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'pdf-bank-statement-to-excel':
+        return (
+          <motion.div
+            key="pdf-bank-statement-to-excel"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <PdfBankStatementToExcelView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'bank-statement-to-excel':
+        return (
+          <motion.div
+            key="bank-statement-to-excel"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <BankStatementToExcelView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'bank-statement-to-csv':
+        return (
+          <motion.div
+            key="bank-statement-to-csv"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <BankStatementToCsvView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'bank-statement-to-json':
+        return (
+          <motion.div
+            key="bank-statement-to-json"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <BankStatementToJsonView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'scanned-statement-converter':
+        return (
+          <motion.div
+            key="scanned-statement-converter"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <ScannedStatementConverterView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'password-protected-statement-converter':
+        return (
+          <motion.div
+            key="password-protected-statement-converter"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <PasswordProtectedStatementView setView={setActiveView} />
+          </motion.div>
+        );
+      case 'financial-statement-converter':
+        return (
+          <motion.div
+            key="financial-statement-converter"
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -15 }}
+            transition={{ duration: 0.35, ease: 'easeOut' }}
+          >
+            <FinancialStatementConverterView setView={setActiveView} />
+          </motion.div>
+        );
       case 'about':
         return (
           <motion.div
@@ -260,7 +345,7 @@ export default function App() {
             exit={{ opacity: 0, y: -15 }}
             transition={{ duration: 0.35, ease: 'easeOut' }}
           >
-            <BlogView />
+            <BlogView setView={setActiveView} />
           </motion.div>
         );
       case 'contact':

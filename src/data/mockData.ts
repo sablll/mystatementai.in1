@@ -198,6 +198,77 @@ Start automating your bookkeeping today, and make tax panic a thing of the past.
     readTime: '6 min read',
     category: 'Finance',
     imageUrl: 'https://images.unsplash.com/photo-1554224155-8d04cb21cd6c?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'blog-4',
+    title: 'How to Extract Transactions from Multi-Page Bank Statement PDFs',
+    excerpt: 'Step-by-step tutorial on converting complex, multi-page financial statement PDFs into continuous, formula-ready spreadsheets without missing rows.',
+    content: `When dealing with multi-page account statements, bookkeepers frequently encounter issues with broken tables, repeating header rows, and misaligned numbers. Here is a definitive guide to extracting transaction rows seamlessly.
+
+### The Problem with Multi-Page Statement PDFs
+Most banking institutions generate statements where:
+1. Column headings repeat at the top of every page.
+2. Summary sections and promotional disclaimers appear randomly between transaction rows.
+3. Multi-line transaction narrations break across page boundaries.
+
+### Best Practices for Seamless Extraction
+- **Use Layout-Aware Parsing**: Standard text extractors treat each page as an isolated text stream. AI-driven parsers recognize the table continuation and merge rows chronologically.
+- **Normalize Column Conventions**: Some pages present debit and credit in separate columns, while others use +/- signed amounts. Standardizing them into separate numeric columns enables immediate spreadsheet modeling.
+- **Verify Double-Entry Arithmetics**: Ensure your starting balance plus deposits minus withdrawals exactly equals your statement closing balance before importing into accounting ledgers.
+
+By adopting AI-driven tabular parsing, accountants can process hundreds of statement pages in seconds while maintaining 100% audit integrity.`,
+    author: 'David Sterling, Senior Auditor',
+    date: 'August 02, 2026',
+    readTime: '5 min read',
+    category: 'Tutorials',
+    imageUrl: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'blog-5',
+    title: 'Converting Bank Statements to CSV for QuickBooks & Xero: Complete Guide',
+    excerpt: 'Learn how to format and import bank statement CSV files into major bookkeeping software without column shifting or date syntax errors.',
+    content: `Importing bank feeds via CSV is one of the most reliable ways to keep general ledgers updated. However, a single misplaced comma or date syntax error can cause import errors in accounting software.
+
+### The Standard CSV Format for Accounting Platforms
+Most modern bookkeeping platforms (including QuickBooks, Xero, Wave, and Sage) require CSV files to follow specific conventions:
+- **Date**: ISO standard (YYYY-MM-DD) or local format matching ledger settings.
+- **Description / Narration**: Text properly escaped with quotes if it contains commas.
+- **Amount Columns**: Numeric values without currency symbols ($ € £), separated into Debit and Credit or unified signed amounts.
+- **Running Balance**: Optional verification column to detect skipped rows.
+
+### How to Prepare Statements for Clean Import
+1. Convert your PDF statement using an RFC 4180 compliant converter.
+2. Inspect column mappings to ensure deposits and withdrawals are not inverted.
+3. Download the structured CSV and upload it directly into your software's bank feed manager.
+
+Automating this workflow eliminates manual data entry and keeps reconciliation cycles fast and error-free.`,
+    author: 'Claire Moreau, Bookkeeping Specialist',
+    date: 'August 10, 2026',
+    readTime: '6 min read',
+    category: 'Integrations',
+    imageUrl: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800'
+  },
+  {
+    id: 'blog-6',
+    title: 'How to Convert Password-Protected Bank Statement PDFs Securely',
+    excerpt: 'Understand how client-side PDF decryption works and how to safely convert encrypted statement PDFs without transmitting passwords to external servers.',
+    content: `Many financial institutions send monthly statement PDFs protected by passwords. While this safeguards email delivery, it creates hurdles when converting statements to Excel or CSV for accounting.
+
+### Understanding PDF Security
+Bank statement encryption typically uses standard PDF security algorithms (AES-128 or AES-256). To convert the document, the encryption layer must be unlocked with the authorized password.
+
+### Why Client-Side Decryption Is Essential
+When using online converters, you should never send plain-text statement passwords across untrusted networks. StatementAI decrypts encrypted PDF files locally within your browser's JavaScript environment using client-side libraries.
+- The password never leaves your device.
+- The decrypted document stream is parsed in memory.
+- The resulting spreadsheet is generated without permanent data retention.
+
+This client-first security model ensures you maintain full compliance with enterprise privacy standards while unlocking necessary financial data.`,
+    author: 'Marcus Vance, Cybersecurity Director',
+    date: 'August 18, 2026',
+    readTime: '4 min read',
+    category: 'Security',
+    imageUrl: 'https://images.unsplash.com/photo-1563986768609-322da13575f3?auto=format&fit=crop&q=80&w=800'
   }
 ];
 
@@ -216,8 +287,8 @@ export const FAQS: FaqItem[] = [
   },
   {
     id: 'faq-3',
-    question: 'Which banks are supported?',
-    answer: 'StatementAI supports over 10,000 global banks including Chase, Wells Fargo, Bank of America, HSBC, Barclays, Citibank, Capital One, Silicon Valley Bank, Revolut, and Wise. We support formats in English, Spanish, German, French, Italian, and Portuguese.',
+    question: 'Which banks and institutions are supported?',
+    answer: 'StatementAI supports statements from all global banks, credit unions, corporate credit card issuers, and financial institutions worldwide. We support universal table formats across diverse international currencies and date standards.',
     category: 'Compatibility'
   },
   {

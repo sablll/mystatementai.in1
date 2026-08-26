@@ -3,16 +3,61 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState } from 'react';
-import { BookOpen, Clock, ArrowLeft, User, Calendar, Tag, ChevronRight } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { BookOpen, Clock, ArrowLeft, User, Calendar, Tag, ChevronRight, Sparkles, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/mockData';
-import { BlogPost } from '../types';
+import { BlogPost, ActiveView } from '../types';
+import { updateSeoMetadata } from '../utils/seo';
+import SeoInternalLinks from './seo/SeoInternalLinks';
 
-export default function BlogView() {
+interface BlogViewProps {
+  setView?: (view: ActiveView) => void;
+}
+
+export default function BlogView({ setView }: BlogViewProps) {
   const [selectedPost, setSelectedPost] = useState<BlogPost | null>(null);
   const [activeCategory, setActiveCategory] = useState<string>('All');
 
-  const categories = ['All', 'Technology', 'Security', 'Finance'];
+  const categories = ['All', 'Technology', 'Security', 'Finance', 'Tutorials', 'Integrations'];
+
+  useEffect(() => {
+    if (selectedPost) {
+      updateSeoMetadata({
+        title: `${selectedPost.title} - StatementAI Blog`,
+        description: selectedPost.excerpt,
+        canonicalPath: `/blog/${selectedPost.id}`,
+        keywords: `${selectedPost.category.toLowerCase()}, bank statement reconciliation, financial data conversion, bookkeeping guide`,
+        structuredData: {
+          '@context': 'https://schema.org',
+          '@type': 'BlogPosting',
+          'headline': selectedPost.title,
+          'description': selectedPost.excerpt,
+          'datePublished': '2026-08-01',
+          'author': {
+            '@type': 'Person',
+            'name': selectedPost.author
+          },
+          'publisher': {
+            '@type': 'Organization',
+            'name': 'StatementAI'
+          }
+        }
+      });
+    } else {
+      updateSeoMetadata({
+        title: 'Financial Document Conversion & Bookkeeping Guides - StatementAI',
+        description: 'Explore expert tutorials, CPA insights, tax automation strategies, and guides for converting bank statements to Excel, CSV, and JSON.',
+        canonicalPath: '/blog',
+        keywords: 'bank statement blog, financial conversion tutorials, bookkeeping automation, PDF to Excel guides',
+        structuredData: {
+          '@context': 'https://schema.org',
+          '@type': 'Blog',
+          'name': 'StatementAI Knowledge Hub',
+          'description': 'Educational guides on bank statement reconciliation, data security, and accounting automation.'
+        }
+      });
+    }
+  }, [selectedPost]);
 
   const filteredPosts = BLOG_POSTS.filter(post => 
     activeCategory === 'All' || post.category === activeCategory
@@ -29,7 +74,7 @@ export default function BlogView() {
   };
 
   return (
-    <div id="blog-view" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 animate-fade-in">
+    <div id="blog-view" className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-16 animate-fade-in">
       
       {/* SECTION A: DETAILED ARTICLE VIEW */}
       {selectedPost ? (
@@ -42,7 +87,7 @@ export default function BlogView() {
             className="inline-flex items-center space-x-2 text-slate-500 hover:text-blue-600 font-semibold text-sm transition cursor-pointer"
           >
             <ArrowLeft className="h-4 w-4" />
-            <span>Back to Insights Blog</span>
+            <span>Back to All Guides</span>
           </button>
 
           {/* Featured Image */}
@@ -84,23 +129,21 @@ export default function BlogView() {
           {/* Body Content */}
           <div className="prose prose-slate max-w-none text-slate-600 leading-relaxed space-y-6">
             {selectedPost.content.split('\n\n').map((paragraph, idx) => {
-              // Simple parser for subheaders in content
               if (paragraph.startsWith('### ')) {
                 return (
-                  <h3 key={idx} className="font-display font-bold text-xl text-slate-950 pt-4">
+                  <h2 key={idx} className="font-display font-bold text-xl text-slate-950 pt-4">
                     {paragraph.replace('### ', '')}
-                  </h3>
+                  </h2>
                 );
               }
               if (paragraph.startsWith('#### ')) {
                 return (
-                  <h4 key={idx} className="font-display font-semibold text-base text-slate-900 pt-2">
+                  <h3 key={idx} className="font-display font-semibold text-base text-slate-900 pt-2">
                     {paragraph.replace('#### ', '')}
-                  </h4>
+                  </h3>
                 );
               }
               if (paragraph.startsWith('- ')) {
-                // List parsing
                 return (
                   <ul key={idx} className="list-disc pl-5 space-y-2 text-slate-600">
                     {paragraph.split('\n').map((li, lIdx) => (
@@ -120,15 +163,23 @@ export default function BlogView() {
           {/* Bottom Card Banner */}
           <div className="bg-blue-50/50 rounded-2xl p-6 border border-blue-100 mt-12 flex flex-col sm:flex-row justify-between items-center gap-4">
             <div className="space-y-1">
-              <p className="font-semibold text-slate-900 text-sm">Need to convert statements right now?</p>
+              <p className="font-semibold text-slate-900 text-sm">Need to convert bank statements right now?</p>
               <p className="text-xs text-slate-500">Fast, secure file conversions are always available.</p>
             </div>
             <button
               id="article-bottom-cta-btn"
-              onClick={handleBackToList} // In real app, links to converter
-              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer transition shadow-xs"
+              onClick={() => {
+                if (setView) {
+                  setView('converter');
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                } else {
+                  handleBackToList();
+                }
+              }}
+              className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer transition shadow-xs flex items-center space-x-1"
             >
-              Convert Statement Now
+              <span>Convert Statement Now</span>
+              <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </div>
 
@@ -138,18 +189,18 @@ export default function BlogView() {
         <div className="space-y-10">
           
           {/* Header */}
-          <div className="text-center max-w-2xl mx-auto space-y-4">
-            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest font-mono">StatementAI Insights</span>
+          <header className="text-center max-w-2xl mx-auto space-y-4">
+            <span className="text-xs font-bold text-blue-600 uppercase tracking-widest font-mono">StatementAI Insights & Tutorials</span>
             <h1 className="font-display font-bold text-3xl md:text-4xl text-slate-900 tracking-tight">
-              Accounting, Automation & Security
+              Financial Data Extraction, Reconciliation & Security
             </h1>
             <p className="text-slate-600 text-sm md:text-base leading-relaxed">
-              Explore professional advice, CPA audits, tax preparation automation, and bank statement conversion guides.
+              Explore step-by-step guides, CPA auditing workflows, tax automation strategies, and bank statement conversion tutorials.
             </p>
-          </div>
+          </header>
 
           {/* Categories Tab selector */}
-          <div className="flex justify-center space-x-2 border-b border-slate-100 pb-2">
+          <div className="flex flex-wrap justify-center gap-2 border-b border-slate-100 pb-4">
             {categories.map((cat) => (
               <button
                 id={`blog-cat-tab-${cat.toLowerCase()}`}
@@ -169,9 +220,9 @@ export default function BlogView() {
           {/* Grid list */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             {filteredPosts.map((post) => (
-              <div 
+              <article 
                 key={post.id} 
-                className="bg-white rounded-2xl overflow-hidden border border-slate-150 hover:shadow-xl hover:border-blue-200 transition duration-300 flex flex-col justify-between"
+                className="bg-white rounded-2xl overflow-hidden border border-slate-200/80 hover:shadow-xl hover:border-blue-200 transition duration-300 flex flex-col justify-between"
               >
                 <div>
                   <div className="relative h-48 overflow-hidden">
@@ -196,9 +247,9 @@ export default function BlogView() {
                       <span>{post.date}</span>
                     </div>
 
-                    <h3 className="font-display font-semibold text-lg text-slate-900 leading-snug hover:text-blue-600 transition">
+                    <h2 className="font-display font-semibold text-lg text-slate-900 leading-snug hover:text-blue-600 transition">
                       {post.title}
-                    </h3>
+                    </h2>
 
                     <p className="text-slate-500 text-xs leading-relaxed line-clamp-3">
                       {post.excerpt}
@@ -216,12 +267,15 @@ export default function BlogView() {
                     <ChevronRight className="h-3 w-3" />
                   </button>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
 
         </div>
       )}
+
+      {/* Internal Links for SEO */}
+      {setView && <SeoInternalLinks currentView="blog" setView={setView} />}
 
     </div>
   );
