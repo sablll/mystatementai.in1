@@ -4,7 +4,7 @@
  */
 
 import React, { useState } from 'react';
-import { Mail, MessageSquare, Phone, MapPin, Send, CheckCircle, Clock, ShieldCheck } from 'lucide-react';
+import { Mail, MessageSquare, MapPin, Send, CheckCircle, Clock, ShieldCheck } from 'lucide-react';
 
 export default function ContactView() {
   const [formData, setFormData] = useState({
@@ -86,19 +86,13 @@ export default function ContactView() {
                 </div>
                 <div className="space-y-1">
                   <h5 className="font-semibold text-slate-900">Email Support</h5>
-                  <p className="text-xs font-mono">support@statementai.com</p>
+                  <a 
+                    href="mailto:gazisabir5864@gmail.com" 
+                    className="text-xs font-mono text-blue-600 hover:text-blue-700 hover:underline block font-semibold"
+                  >
+                    gazisabir5864@gmail.com
+                  </a>
                   <p className="text-[11px] text-slate-400">Average reply: 45 minutes</p>
-                </div>
-              </div>
-
-              <div className="flex items-start space-x-4">
-                <div className="p-3 bg-white text-blue-600 border border-slate-100 rounded-xl shrink-0 shadow-xs">
-                  <Phone className="h-5 w-5" />
-                </div>
-                <div className="space-y-1">
-                  <h5 className="font-semibold text-slate-900">Enterprise Hotline</h5>
-                  <p className="text-xs font-mono">+1 (800) 555-STAT (7828)</p>
-                  <p className="text-[11px] text-slate-400">Available for premium corporate clients</p>
                 </div>
               </div>
 

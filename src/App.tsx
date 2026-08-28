@@ -163,8 +163,8 @@ export default function App() {
     } else {
       const demoUser: User = {
         id: 'u-google-101',
-        name: 'Amreen Khatun',
-        email: 'amreenkhatun04@gmail.com',
+        name: 'Finance User',
+        email: 'user@statementai.com',
         role: 'user',
         avatar: 'https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=150'
       };

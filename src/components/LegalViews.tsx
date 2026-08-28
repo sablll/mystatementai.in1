@@ -91,7 +91,7 @@ export function PrivacyView() {
             <span>4. Your Data Subject Rights (GDPR)</span>
           </h3>
           <p>
-            Under the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA), you retain the absolute right to download, modify, restrict, or request the total deletion of all corporate and personal files associated with your workspace. To issue a structural data purge request, write directly to <span className="font-mono text-xs text-blue-600 font-semibold">compliance@statementai.com</span>.
+            Under the General Data Protection Regulation (GDPR) and the California Consumer Privacy Act (CCPA), you retain the absolute right to download, modify, restrict, or request the total deletion of all corporate and personal files associated with your workspace. To issue a structural data purge request, write directly to <a href="mailto:gazisabir5864@gmail.com" className="font-mono text-xs text-blue-600 hover:underline font-semibold">gazisabir5864@gmail.com</a>.
           </p>
         </section>
 
