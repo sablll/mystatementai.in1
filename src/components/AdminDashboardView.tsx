@@ -143,7 +143,7 @@ export default function AdminDashboardView() {
           </div>
           <div className="flex items-center space-x-2 mt-4 text-xs text-slate-400">
             <span className="text-violet-600 font-semibold font-mono">Header Verified</span>
-            <span>st_live keys integrated</span>
+            <span>Enterprise integrations active</span>
           </div>
         </motion.div>
 

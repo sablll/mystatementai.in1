@@ -421,12 +421,12 @@ export default function App() {
             transition={{ duration: 0.35, ease: 'easeOut' }}
           >
             {user ? (
-              <DeveloperApiView />
+              <DeveloperApiView setView={setActiveView} />
             ) : (
               <div className="max-w-md mx-auto py-20 px-4 text-center">
                 <h3 className="text-lg font-bold text-slate-800">Developer Registration Required</h3>
                 <p className="text-sm text-slate-500 mt-2">
-                  Please log in to register custom API keys and access the playground.
+                  Please log in to access developer documentation and integration resources.
                 </p>
                 <button
                   onClick={() => setIsAuthOpen(true)}
