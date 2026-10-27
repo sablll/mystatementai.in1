@@ -42,7 +42,7 @@ export default function HomeView({ setView }: HomeViewProps) {
       title: 'StatementAI | AI Bank Statement Converter to Excel, CSV & JSON',
       description: 'Convert PDF bank statements to Excel, CSV, or JSON instantly with 99.5% accuracy. Secure, private, multi-currency statement conversion for accountants and businesses worldwide.',
       canonicalPath: '/',
-      keywords: 'bank statement converter, PDF to Excel bank statement, bank statement to CSV, extract transactions from PDF, online statement converter'
+      keywords: 'AI bank statement converter, bank statement converter, AI bank statement, AI bank statement generator, bank statement engine, PDF to Excel bank statement, bank statement to CSV, extract transactions from PDF, online statement converter'
     });
   }, []);
 

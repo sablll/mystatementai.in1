@@ -55,7 +55,7 @@ export default function Footer({ setView }: FooterProps) {
                   onClick={() => handleLinkClick('bank-statement-converter')}
                   className="hover:text-white transition-colors cursor-pointer text-left"
                 >
-                  Bank Statement Converter
+                  AI Bank Statement Converter
                 </button>
               </li>
               <li>

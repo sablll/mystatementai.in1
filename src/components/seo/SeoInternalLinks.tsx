@@ -33,9 +33,9 @@ interface LinkItem {
 export const SEO_LANDING_PAGES: LinkItem[] = [
   {
     view: 'bank-statement-converter',
-    title: 'Bank Statement Converter',
-    badge: 'Universal AI',
-    description: 'Convert any PDF, digital, or scanned statement into structured data instantly.',
+    title: 'AI Bank Statement Converter',
+    badge: 'Intelligent Engine',
+    description: 'Convert any PDF, digital, or scanned statement into structured Excel and CSV records.',
     icon: Sparkles
   },
   {
