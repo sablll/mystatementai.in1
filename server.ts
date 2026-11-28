@@ -8,6 +8,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
+import { tryLocalParse } from "./api/_lib/convertCore";
 
 // Load environment variables in non-production
 if (process.env.NODE_ENV !== "production") {
@@ -331,16 +332,36 @@ async function generateContentWithFallback(ai: GoogleGenAI, params: {
   }
 }
 
-// REST API endpoint to convert bank statements using Gemini 3.1 Flash-Lite (fallback 3.5 Flash)
+// REST API endpoint to convert bank statements. Primary: StatementAI's own
+// free parser (digital PDFs). Fallback: Gemini 3.1 Flash-Lite (then 3.5 Flash)
+// for scanned PDFs / zero-transaction results only.
 app.post("/api/convert-statement", async (req, res) => {
   try {
-    const { textData, base64Data, mimeType, fileName } = req.body;
+    const { textData, base64Data, mimeType, fileName, pdfItems, pdfPassword } = req.body;
 
-    if (!textData && (!base64Data || !mimeType)) {
+    if (!textData && (!base64Data || !mimeType) && !(Array.isArray(pdfItems) && pdfItems.length > 0)) {
       return sendSafeJson(res, 400, {
         success: false,
         error: "Missing textData or base64Data/mimeType in request body.",
       });
+    }
+
+    // Primary path: free local parser (no AI cost for digital PDFs).
+    try {
+      const localParsed = await tryLocalParse({ textData, base64Data, mimeType, fileName, pdfItems, pdfPassword });
+      if (localParsed) {
+        const data = normalizeParsedStatement(localParsed);
+        data.reconciled = localParsed.reconciled;
+        data.engine = "parser";
+        data.parserWarnings = localParsed.parserWarnings;
+        console.log(`[StatementAI Server] Local parser extracted ${data.transactions?.length || 0} transactions (no AI used).`);
+        return sendSafeJson(res, 200, { success: true, data });
+      }
+    } catch (parseErr: any) {
+      if (parseErr && parseErr.name === "PdfPasswordError") {
+        return sendSafeJson(res, 400, { success: false, error: parseErr.message, code: parseErr.code });
+      }
+      console.warn("[StatementAI Server] Local parser failed, falling back to Gemini:", parseErr?.message || parseErr);
     }
 
     const ai = getAiClient();
@@ -489,6 +510,7 @@ ${textData}`
     }
 
     const parsedData = robustParseStatementJson(text);
+    parsedData.engine = "gemini";
 
     console.log(`[StatementAI Server] Extraction successful! Extracted ${parsedData.transactions?.length || 0} transactions.`);
     
@@ -689,12 +711,30 @@ app.post("/api/v2/convert", async (req, res) => {
   try {
     serverStats.apiCalls++;
     // Reuse original conversion logic
-    const { textData, base64Data, mimeType, fileName } = req.body;
-    if (!textData && (!base64Data || !mimeType)) {
+    const { textData, base64Data, mimeType, fileName, pdfItems, pdfPassword } = req.body;
+    if (!textData && (!base64Data || !mimeType) && !(Array.isArray(pdfItems) && pdfItems.length > 0)) {
       return sendSafeJson(res, 400, {
         success: false,
         error: "Missing textData or base64Data/mimeType in request body.",
       });
+    }
+
+    // Primary path: free local parser (no AI cost for digital PDFs).
+    try {
+      const localParsed = await tryLocalParse({ textData, base64Data, mimeType, fileName, pdfItems, pdfPassword });
+      if (localParsed) {
+        const data = normalizeParsedStatement(localParsed);
+        data.reconciled = localParsed.reconciled;
+        data.engine = "parser";
+        data.parserWarnings = localParsed.parserWarnings;
+        serverStats.successfulConversions++;
+        return sendSafeJson(res, 200, { success: true, data });
+      }
+    } catch (parseErr: any) {
+      if (parseErr && parseErr.name === "PdfPasswordError") {
+        return sendSafeJson(res, 400, { success: false, error: parseErr.message, code: parseErr.code });
+      }
+      console.warn("[StatementAI Server] Local parser failed, falling back to Gemini:", parseErr?.message || parseErr);
     }
 
     const ai = getAiClient();
@@ -754,6 +794,7 @@ app.post("/api/v2/convert", async (req, res) => {
     });
 
     const parsedData = robustParseStatementJson(result.text || "{}");
+    parsedData.engine = "gemini";
 
     serverStats.successfulConversions++;
     return sendSafeJson(res, 200, {
