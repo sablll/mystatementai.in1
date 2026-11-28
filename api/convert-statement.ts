@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
+import { tryLocalParse } from "./_lib/convertCore";
 
 // Helper to normalize and ensure type safety of parsed statement data
 function normalizeParsedStatement(data: any): any {
@@ -246,14 +247,35 @@ export default async function handler(req: any, res: any) {
   }
 
   try {
-    const { textData, base64Data, mimeType, fileName } = req.body || {};
+    const { textData, base64Data, mimeType, fileName, pdfItems, pdfPassword } = req.body || {};
 
-    if (!textData && (!base64Data || !mimeType)) {
+    if (!textData && (!base64Data || !mimeType) && !(Array.isArray(pdfItems) && pdfItems.length > 0)) {
       res.setHeader("Content-Type", "application/json");
       return res.status(400).json({
         success: false,
         error: "Missing textData or base64Data/mimeType in request body.",
       });
+    }
+
+    // Primary path: StatementAI's own free parser (digital PDFs, no AI cost).
+    // The Gemini path below runs ONLY when the parser cannot handle the
+    // input (scanned/image PDF with no text layer, or zero transactions).
+    try {
+      const localParsed = await tryLocalParse({ textData, base64Data, mimeType, fileName, pdfItems, pdfPassword });
+      if (localParsed) {
+        const data = normalizeParsedStatement(localParsed);
+        data.reconciled = localParsed.reconciled;
+        data.engine = "parser";
+        data.parserWarnings = localParsed.parserWarnings;
+        res.setHeader("Content-Type", "application/json");
+        return res.status(200).json({ success: true, data });
+      }
+    } catch (parseErr: any) {
+      if (parseErr && parseErr.name === "PdfPasswordError") {
+        res.setHeader("Content-Type", "application/json");
+        return res.status(400).json({ success: false, error: parseErr.message, code: parseErr.code });
+      }
+      console.warn("[Vercel Handler] Local parser failed, falling back to Gemini:", parseErr?.message || parseErr);
     }
 
     const apiKey = process.env.GEMINI_API_KEY;
@@ -373,6 +395,7 @@ ${textData}`
     }
 
     const parsedData = robustParseStatementJson(result.text || "{}");
+    parsedData.engine = "gemini";
 
     res.setHeader("Content-Type", "application/json");
     return res.status(200).json({
