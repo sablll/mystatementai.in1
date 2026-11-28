@@ -155,10 +155,10 @@ You will spend more time clean-up and correcting the Excel sheet than you would 
 
 ### How StatementAI Protects Your Security
 StatementAI was designed with enterprise-grade security as its top priority:
-- **No File Logging option**: Statements are processed in volatile RAM memory and immediately wiped.
-- **Bank-grade 256-bit SSL encryption** in transit and at rest.
-- **GDPR and SOC2 compliance** framework.
-- **Accurate Financial Parsing**: Built specifically for banks, understanding financial ledgers and executing structural balance validation.
+- **In-memory processing**: statements are processed to extract transactions into a spreadsheet.
+- **Encrypted transfer**: files move over HTTPS (TLS) connections.
+- **Password handling**: passwords you enter are used only to unlock your file for conversion.
+- **Layout-aware parsing**: built for bank statement tables, reading dates, descriptions, debits, credits, and balances row by row.
 
 Your financial data is too sensitive to trust with generic online tools. Choose security and accuracy.`,
     author: 'Marcus Vance, Cybersecurity Director',
@@ -186,7 +186,7 @@ To ensure a smooth filing process, you need to collect and structure your record
    Ensure categories correspond to tax return schedules (e.g., Office Supplies, Utilities, Travel, Meals). This prevents your CPA from having to ask about individual line items at $150/hour.
 
 3. **Reconcile End-of-Year Balances**:
-   Verify that your spreadsheets match the bank’s certified starting and ending balances for the fiscal year. Any missing transaction can trigger an audit or result in a missed deduction.
+   Verify that your spreadsheets match the bank’s printed starting and ending balances for the fiscal year. Any missing transaction can trigger an audit or result in a missed deduction.
 
 ### How StatementAI Accelerates Tax Prep
 
@@ -216,7 +216,7 @@ Most banking institutions generate statements where:
 - **Normalize Column Conventions**: Some pages present debit and credit in separate columns, while others use +/- signed amounts. Standardizing them into separate numeric columns enables immediate spreadsheet modeling.
 - **Verify Double-Entry Arithmetics**: Ensure your starting balance plus deposits minus withdrawals exactly equals your statement closing balance before importing into accounting ledgers.
 
-By adopting AI-driven tabular parsing, accountants can process hundreds of statement pages in seconds while maintaining 100% audit integrity.`,
+By adopting AI-driven tabular parsing, accountants can process long statements quickly while keeping every row in order for review.`,
     author: 'David Sterling, Senior Auditor',
     date: 'August 02, 2026',
     readTime: '5 min read',
@@ -237,7 +237,7 @@ Most modern bookkeeping platforms (including QuickBooks, Xero, Wave, and Sage) r
 - **Running Balance**: Optional verification column to detect skipped rows.
 
 ### How to Prepare Statements for Clean Import
-1. Convert your PDF statement using an RFC 4180 compliant converter.
+1. Convert your PDF statement using a converter that produces standard CSV.
 2. Inspect column mappings to ensure deposits and withdrawals are not inverted.
 3. Download the structured CSV and upload it directly into your software's bank feed manager.
 
@@ -263,7 +263,7 @@ When using online converters, you should never send plain-text statement passwor
 - The decrypted document stream is parsed in memory.
 - The resulting spreadsheet is generated without permanent data retention.
 
-This client-first security model ensures you maintain full compliance with enterprise privacy standards while unlocking necessary financial data.`,
+This client-first approach avoids sending your statement password to a server just to unlock the file.`,
     author: 'Marcus Vance, Cybersecurity Director',
     date: 'August 18, 2026',
     readTime: '4 min read',
@@ -276,13 +276,13 @@ export const FAQS: FaqItem[] = [
   {
     id: 'faq-1',
     question: 'How accurate is the StatementAI converter?',
-    answer: 'StatementAI achieves over 99.5% accuracy on standard PDF bank statements. Our proprietary parser understands financial table structures, dual-column and single-column debit/credit systems, multi-page breaks, and automatically executes double-entry audits to verify that the ending balance matches transaction calculations exactly.',
+    answer: 'StatementAI uses layout-aware AI to read statement tables — dates, descriptions, debits, credits, and balances — across dual-column and single-column layouts and multi-page breaks. Like any automated tool, it can misread low-quality scans, so always check the converted file against the balances printed on your statement before using it for filing.',
     category: 'Accuracy'
   },
   {
     id: 'faq-2',
     question: 'Is my financial data secure?',
-    answer: 'Absolutely. Security is our absolute priority. We use bank-grade 256-bit SSL encryption for all file transfers. We never share or sell your statements. In addition, you can choose to turn on "Zero Storage Mode," which processes files entirely in memory and permanently deletes them from our servers the millisecond you download your file.',
+    answer: 'Files are transferred over encrypted HTTPS connections and processed in memory to extract the transactions into a spreadsheet. Passwords you enter are used only to unlock your file for conversion. We do not sell your statements.',
     category: 'Security'
   },
   {
@@ -300,7 +300,7 @@ export const FAQS: FaqItem[] = [
   {
     id: 'faq-5',
     question: 'Can I export to accounting software like QuickBooks or Xero?',
-    answer: 'Yes. Our generated Excel, CSV, and JSON structures are fully compliant with QuickBooks, Xero, Wave, and Sage. You can easily import our standard CSV layouts directly into your preferred ledger without reformatting.',
+    answer: 'Yes. Our generated Excel, CSV, and JSON files use standard layouts that import into tools like QuickBooks, Xero, Wave, and Sage. Check the column mapping in your software once, then import.',
     category: 'Integration'
   },
   {
@@ -311,23 +311,4 @@ export const FAQS: FaqItem[] = [
   }
 ];
 
-export const TESTIMONIALS = [
-  {
-    quote: "StatementAI saves our accounting firm over 40 hours of manual data entry every single month. The transaction accuracy and automatic categorization are unmatched.",
-    author: "Robert Kowalski",
-    role: "Managing Partner, RK Advisors LLC",
-    avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-  },
-  {
-    quote: "I tried five different online converters, and they all produced completely scrambled tables. StatementAI was the only one that perfectly parsed our multi-page bank statements.",
-    author: "Lina Chen",
-    role: "Founder, Bloom Logistics",
-    avatar: "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-  },
-  {
-    quote: "The Zero Storage mode is a game-changer. Our strict security guidelines forbid us from hosting client financial data on third-party sites, but StatementAI's volatile processing lets us convert securely.",
-    author: "Dominic Thorne",
-    role: "Chief Compliance Officer, FinGuard",
-    avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-  }
-];
+
