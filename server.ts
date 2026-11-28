@@ -8,7 +8,7 @@ import path from "path";
 import { createServer as createViteServer } from "vite";
 import { GoogleGenAI, Type } from "@google/genai";
 import dotenv from "dotenv";
-import { tryLocalParse } from "./api/_lib/convertCore";
+import { tryLocalParse } from "./api/_lib/convertCore.js";
 
 // Load environment variables in non-production
 if (process.env.NODE_ENV !== "production") {
