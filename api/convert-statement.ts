@@ -1,5 +1,5 @@
 import { GoogleGenAI, Type } from "@google/genai";
-import { tryLocalParse } from "./_lib/convertCore";
+import { tryLocalParse } from "./_lib/convertCore.js";
 
 // Helper to normalize and ensure type safety of parsed statement data
 function normalizeParsedStatement(data: any): any {
