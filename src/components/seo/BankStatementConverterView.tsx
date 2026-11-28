@@ -346,7 +346,7 @@ export default function BankStatementConverterView({ setView }: ViewProps) {
               Mathematical Balance Audit
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              The engine runs double-entry audits: Opening Balance + Total Deposits - Total Withdrawals = Ending Balance. Every individual transaction row is verified against the incremental running balance.
+              The converter totals your deposits and withdrawals (Opening Balance + Total Deposits - Total Withdrawals) so you can compare the result against the ending balance printed on your statement.
             </p>
           </div>
 
@@ -475,7 +475,7 @@ export default function BankStatementConverterView({ setView }: ViewProps) {
                   <tr className="bg-blue-50/70 font-semibold text-blue-950">
                     <td className="py-2.5 pl-2 text-blue-700">MyStatementAI Engine</td>
                     <td className="py-2.5 text-emerald-600">&lt; 10 seconds</td>
-                    <td className="py-2.5 text-emerald-600">99.5% + Math Audit</td>
+                    <td className="py-2.5 text-emerald-600">Layout-Aware AI + Totals</td>
                   </tr>
                 </tbody>
               </table>
@@ -668,7 +668,7 @@ export default function BankStatementConverterView({ setView }: ViewProps) {
               Universal Spreadsheet Support
             </h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              The exported <code className="font-mono text-slate-700 text-[11px]">.xlsx</code> workbook is compliant with Microsoft Excel (Microsoft 365, 2021, 2019), Google Sheets, Apple Numbers, and LibreOffice Calc without conversion warnings.
+              The exported <code className="font-mono text-slate-700 text-[11px]">.xlsx</code> workbook opens in Microsoft Excel (Microsoft 365, 2021, 2019), Google Sheets, Apple Numbers, and LibreOffice Calc.
             </p>
           </div>
         </div>
@@ -730,7 +730,7 @@ export default function BankStatementConverterView({ setView }: ViewProps) {
                 <span>statement_export.csv</span>
               </span>
               <span className="text-[10px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800">
-                UTF-8 Compliant
+                UTF-8 Encoded
               </span>
             </div>
             <pre className="overflow-x-auto text-[11px] leading-relaxed text-slate-300 py-2">

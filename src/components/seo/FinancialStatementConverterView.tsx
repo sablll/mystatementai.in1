@@ -189,7 +189,7 @@ export default function FinancialStatementConverterView({ setView }: ViewProps) 
           </div>
           <div className="bg-white p-5 rounded-2xl border border-slate-200 space-y-2">
             <span className="font-mono font-bold text-indigo-600 text-sm">Step 3: Download Spreadsheet</span>
-            <p>Export your verified financial data into Excel (.xlsx), CSV, or JSON format instantly.</p>
+            <p>Export your extracted transactions into Excel (.xlsx), CSV, or JSON format.</p>
           </div>
         </div>
       </section>

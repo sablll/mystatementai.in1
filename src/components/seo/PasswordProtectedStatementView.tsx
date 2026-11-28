@@ -170,7 +170,7 @@ export default function PasswordProtectedStatementView({ setView }: ViewProps) {
             </div>
             <h3 className="font-semibold text-base text-slate-900">Instant Spreadsheet Extraction</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Once unlocked, the financial table parser extracts all transactions into Excel, CSV, or JSON with verified balance math.
+              Once unlocked, the parser extracts the transactions into Excel, CSV, or JSON, with deposit and withdrawal totals you can compare against your statement.
             </p>
           </div>
         </div>

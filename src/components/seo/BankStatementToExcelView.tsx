@@ -106,7 +106,7 @@ export default function BankStatementToExcelView({ setView }: ViewProps) {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Turn PDF account statements into fully formatted, math-verified Excel workbooks ready for financial auditing, tax prep, and budgeting.
+          Turn PDF account statements into clean, formatted Excel workbooks you can check, sort, and use for tax prep and budgeting.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

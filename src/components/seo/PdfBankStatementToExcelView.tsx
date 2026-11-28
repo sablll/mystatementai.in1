@@ -32,7 +32,7 @@ export default function PdfBankStatementToExcelView({ setView }: ViewProps) {
   useEffect(() => {
     updateSeoMetadata({
       title: 'Convert PDF Bank Statement to Excel (XLSX) | Fast & Accurate - StatementAI',
-      description: 'Convert PDF bank statements to Excel XLSX spreadsheets automatically. Preserve clean transaction tables, credit/debit columns, and running balances with 99.5% accuracy.',
+      description: 'Convert PDF bank statements to Excel XLSX spreadsheets automatically. Preserve clean transaction tables, credit/debit columns, and running balances.',
       canonicalPath: '/pdf-bank-statement-to-excel',
       keywords: 'pdf bank statement to excel, convert bank statement PDF to Excel, PDF to Excel bank statement, convert PDF statement to Excel, statement PDF to spreadsheet',
       structuredData: {
@@ -43,7 +43,7 @@ export default function PdfBankStatementToExcelView({ setView }: ViewProps) {
             'name': 'StatementAI PDF Bank Statement to Excel Converter',
             'applicationCategory': 'FinanceApplication',
             'operatingSystem': 'All',
-            'description': 'Online tool to convert PDF bank statements to Excel (.xlsx) workbooks with preserved column formatting and verified balances.',
+            'description': 'Online tool to convert PDF bank statements to Excel (.xlsx) workbooks with preserved column formatting and running balances.',
             'offers': {
               '@type': 'Offer',
               'price': '0',
@@ -118,7 +118,7 @@ export default function PdfBankStatementToExcelView({ setView }: ViewProps) {
         </h1>
 
         <p className="text-base sm:text-lg text-slate-600 leading-relaxed max-w-2xl mx-auto">
-          Extract transaction tables from multi-page PDF bank statements directly into native Microsoft Excel (.xlsx) format with clean columns and verified math.
+          Extract transaction tables from multi-page PDF bank statements directly into Microsoft Excel (.xlsx) format with clean columns and running balances.
         </p>
 
         <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-4">

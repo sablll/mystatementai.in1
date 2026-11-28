@@ -32,7 +32,7 @@ export default function BankStatementToCsvView({ setView }: ViewProps) {
   useEffect(() => {
     updateSeoMetadata({
       title: 'Convert Bank Statement to CSV | QuickBooks, Xero & Sage Ready - StatementAI',
-      description: 'Convert PDF bank statements to clean CSV format instantly. Compatible with QuickBooks, Xero, Wave, and Sage accounting ledgers. 99.5% accuracy.',
+      description: 'Convert PDF bank statements to clean CSV format. Standard layouts that import into QuickBooks, Xero, Wave, and Sage accounting ledgers.',
       canonicalPath: '/bank-statement-to-csv',
       keywords: 'bank statement to CSV, PDF to CSV bank statement, convert PDF statement to CSV, export bank statement to CSV, bank statement CSV accounting',
       structuredData: {
@@ -148,9 +148,9 @@ export default function BankStatementToCsvView({ setView }: ViewProps) {
             <div className="p-3 bg-cyan-50 text-cyan-600 rounded-xl w-fit">
               <Table className="h-6 w-6" />
             </div>
-            <h3 className="font-semibold text-base text-slate-900">RFC 4180 Compliant CSV</h3>
+            <h3 className="font-semibold text-base text-slate-900">Standard CSV Formatting</h3>
             <p className="text-xs text-slate-600 leading-relaxed">
-              Strictly compliant comma-separated formatting with quote escaping, ensuring zero syntax errors when importing into any general ledger.
+              Standard comma-separated formatting with quote escaping, so descriptions containing commas import cleanly into your ledger.
             </p>
           </div>
 
