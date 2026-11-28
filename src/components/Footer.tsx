@@ -40,7 +40,7 @@ export default function Footer({ setView }: FooterProps) {
             </p>
             <div className="flex items-center space-x-2 text-xs text-emerald-400 bg-emerald-950/40 border border-emerald-900/50 px-2.5 py-1 rounded-md w-fit">
               <Shield className="h-3.5 w-3.5" />
-              <span>SOC2 Architecture & AES-256 TLS Encryption</span>
+              <span>Encrypted HTTPS Transfer</span>
             </div>
           </div>
 

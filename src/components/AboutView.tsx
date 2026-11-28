@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { ShieldCheck, Award, Users, Lock, EyeOff, Scale, Server } from 'lucide-react';
+import { ShieldCheck, Award, Lock, EyeOff, Scale, Server } from 'lucide-react';
 import { ActiveView } from '../types';
 
 interface AboutViewProps {
@@ -22,7 +22,7 @@ export default function AboutView({ setView }: AboutViewProps) {
           Unlocking Financial Silos With Intelligently Structured Data
         </h1>
         <p className="text-slate-600 text-lg leading-relaxed font-normal">
-          Founded in 2024, StatementAI was built by a team of CPAs, system architects, and AI researchers who grew tired of wasting hours copy-pasting transactions from messy PDFs into spreadsheets. 
+          StatementAI was built to solve a simple, tedious problem: hours spent copy-pasting transactions from messy bank statement PDFs into spreadsheets, one row at a time.
         </p>
       </div>
 
@@ -30,20 +30,20 @@ export default function AboutView({ setView }: AboutViewProps) {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {[
           {
-            title: "99.5% Parsing Accuracy",
-            desc: "Our neural visual model reads statements row by row, ignoring background lines and correctly identifying decimal points.",
+            title: "Layout-Aware Parsing",
+            desc: "The AI reads statement tables row by row — dates, descriptions, debits, credits, and balances — instead of treating the PDF as plain text.",
             icon: ShieldCheck,
             color: "text-blue-600 bg-blue-50"
           },
           {
-            title: "Zero-Storage Privacy",
-            desc: "We process sensitive ledger data on volatile, sandboxed RAM servers. Your transaction history is never logged or stored.",
+            title: "Processed In Memory",
+            desc: "Your statement is processed to extract its transactions into a spreadsheet. Passwords you enter are used only to unlock your file for conversion.",
             icon: EyeOff,
             color: "text-purple-600 bg-purple-50"
           },
           {
-            title: "Instant Conversions",
-            desc: "Convert a multi-page, complex annual statement in under 10 seconds. Save up to 40 hours per month of data entry.",
+            title: "No Manual Typing",
+            desc: "Convert multi-page statements without typing transactions by hand. Always check the result against your statement before filing.",
             icon: Server,
             color: "text-amber-600 bg-amber-50"
           },
@@ -72,53 +72,53 @@ export default function AboutView({ setView }: AboutViewProps) {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center space-x-1.5 bg-blue-500/10 border border-blue-500/20 px-3 py-1 rounded-full text-xs font-semibold text-blue-400">
               <Lock className="h-3.5 w-3.5" />
-              <span>Enterprise Cybersecurity Framework</span>
+              <span>How Your File Is Handled</span>
             </div>
             <h2 className="font-display font-bold text-3xl text-white tracking-tight">
-              We protect your financial statement data with bank-grade security
+              Your statement is processed only to extract its transactions
             </h2>
             <p className="text-slate-300 text-sm md:text-base leading-relaxed">
-              We understand that bank statements contain highly confidential trade information. Our platform is architected with strict defensive layers to protect your client accounts from unauthorized viewing.
+              Bank statements contain confidential information, so here is exactly what happens to your file when you convert it — no fine print.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm font-medium">
               <div className="flex items-center space-x-2.5">
                 <span className="p-1 bg-blue-600/20 text-blue-400 rounded">✓</span>
-                <span>End-to-End 256-bit SSL encryption</span>
+                <span>Encrypted HTTPS (TLS) transfer</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <span className="p-1 bg-blue-600/20 text-blue-400 rounded">✓</span>
-                <span>GDPR & CCPA Compliant</span>
+                <span>Processed in memory for conversion</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <span className="p-1 bg-blue-600/20 text-blue-400 rounded">✓</span>
-                <span>Isolated RAM Sandbox Containers</span>
+                <span>Passwords used only to unlock your file</span>
               </div>
               <div className="flex items-center space-x-2.5">
                 <span className="p-1 bg-blue-600/20 text-blue-400 rounded">✓</span>
-                <span>Independent Third-Party Audits</span>
+                <span>Always check totals before you file</span>
               </div>
             </div>
           </div>
 
-          {/* Compliance Badges Mockup */}
+          {/* What You Get */}
           <div className="lg:col-span-5 bg-slate-800/60 rounded-2xl border border-slate-800 p-6 md:p-8 space-y-6">
-            <h4 className="font-display font-semibold text-sm tracking-wider uppercase text-slate-400">Compliance & Security Standards</h4>
-            
+            <h4 className="font-display font-semibold text-sm tracking-wider uppercase text-slate-400">What You Get</h4>
+
             <div className="space-y-4">
               <div className="flex items-center space-x-4 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
                 <Award className="h-8 w-8 text-blue-400 shrink-0" />
                 <div>
-                  <h5 className="font-semibold text-sm text-white">SOC 2 Type II Certified</h5>
-                  <p className="text-xs text-slate-500">Rigorous operational and security validation</p>
+                  <h5 className="font-semibold text-sm text-white">Excel, CSV, or JSON output</h5>
+                  <p className="text-xs text-slate-500">One row per transaction, ready to sort, filter, and import</p>
                 </div>
               </div>
-              
+
               <div className="flex items-center space-x-4 bg-slate-900/60 p-3 rounded-xl border border-slate-800">
                 <ShieldCheck className="h-8 w-8 text-emerald-400 shrink-0" />
                 <div>
-                  <h5 className="font-semibold text-sm text-white">ISO/IEC 27001 Standard</h5>
-                  <p className="text-xs text-slate-500">Highest certification in security governance</p>
+                  <h5 className="font-semibold text-sm text-white">Scanned & password-protected PDFs</h5>
+                  <p className="text-xs text-slate-500">Upload digital, scanned, or locked statement files</p>
                 </div>
               </div>
             </div>
@@ -129,7 +129,7 @@ export default function AboutView({ setView }: AboutViewProps) {
                 onClick={() => setView('contact')}
                 className="text-xs text-blue-400 hover:text-white font-bold transition flex items-center justify-center space-x-1 mx-auto cursor-pointer"
               >
-                <span>Request security documentation package</span>
+                <span>Questions about your statement format?</span>
                 <span>→</span>
               </button>
             </div>
@@ -137,49 +137,38 @@ export default function AboutView({ setView }: AboutViewProps) {
         </div>
       </div>
 
-      {/* 4. Leadership / Team Section */}
+      {/* 4. How It Works */}
       <div className="space-y-8">
         <div className="text-center max-w-2xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest font-mono">Our Leaders</span>
+          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest font-mono">How It Works</span>
           <h2 className="font-display font-bold text-2xl md:text-3xl text-slate-900 tracking-tight">
-            Backed By Financial & Software Experts
+            From PDF Statement To Spreadsheet In Three Steps
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {[
             {
-              name: "Eleanor Vance",
-              role: "Co-Founder & CEO",
-              bio: "Former Director of Finance at Stripe, Eleanor has over 15 years of corporate treasury and CPA audit experience.",
-              avatar: "https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+              step: "Step 1",
+              title: "Upload Your Statement PDF",
+              desc: "Download the statement from your bank's net banking or app, or use a scanned copy. Password-protected PDFs are supported — enter the password when prompted."
             },
             {
-              name: "Liam O'Connor",
-              role: "Chief Technology Officer",
-              bio: "Ph.D. in Computer Vision from Stanford. Former Tech Lead for optical layout detection at Adobe Systems.",
-              avatar: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+              step: "Step 2",
+              title: "AI Extracts The Transactions",
+              desc: "Layout-aware AI reads the statement table and pulls out dates, descriptions, debits, credits, and running balances into clean rows."
             },
             {
-              name: "Amara Diallo",
-              role: "VP of Product Engineering",
-              bio: "Specialist in banking API frameworks and sandboxed secure runtimes. Led developer relations at Plaid.",
-              avatar: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
+              step: "Step 3",
+              title: "Check And Download",
+              desc: "Review the preview, compare the totals against your statement, then download as Excel (.xlsx), CSV, or JSON for your accounting tools."
             }
-          ].map((t, idx) => (
-            <div key={idx} className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-4">
-              <img
-                src={t.avatar}
-                alt={t.name}
-                referrerPolicy="no-referrer"
-                className="h-20 w-20 rounded-full mx-auto object-cover border border-slate-100"
-              />
-              <div className="space-y-1">
-                <h4 className="font-display font-semibold text-base text-slate-900">{t.name}</h4>
-                <p className="text-xs text-blue-600 font-semibold uppercase font-mono tracking-wider">{t.role}</p>
-              </div>
-              <p className="text-sm text-slate-500 leading-relaxed max-w-sm mx-auto">
-                {t.bio}
+          ].map((item, idx) => (
+            <div key={idx} className="bg-white rounded-2xl p-6 border border-slate-100 shadow-xs space-y-3">
+              <p className="text-xs text-blue-600 font-semibold uppercase font-mono tracking-wider">{item.step}</p>
+              <h4 className="font-display font-semibold text-base text-slate-900">{item.title}</h4>
+              <p className="text-sm text-slate-500 leading-relaxed">
+                {item.desc}
               </p>
             </div>
           ))}
@@ -188,16 +177,16 @@ export default function AboutView({ setView }: AboutViewProps) {
 
       {/* 5. Final Banner */}
       <div className="bg-blue-50/50 rounded-2xl p-8 border border-blue-100/50 text-center space-y-4 max-w-4xl mx-auto">
-        <h3 className="font-display font-bold text-xl text-slate-900">Have specific security guidelines?</h3>
+        <h3 className="font-display font-bold text-xl text-slate-900">Have a question about your statement format?</h3>
         <p className="text-sm text-slate-600 max-w-2xl mx-auto">
-          Our security team regularly assists Fortune 500 banks, compliance auditors, and law firms to establish customized data-privacy sandboxes and dedicated conversion servers.
+          If your bank's statement layout converts oddly, or you need a specific column order for your accounting software, tell us — we read every message.
         </p>
         <button
           id="about-final-contact-btn"
           onClick={() => setView('contact')}
           className="bg-blue-600 hover:bg-blue-700 text-white text-xs font-semibold px-5 py-2.5 rounded-lg shadow-sm cursor-pointer transition"
         >
-          Contact Security Desk
+          Contact Us
         </button>
       </div>
 

@@ -142,8 +142,8 @@ export default function AdminDashboardView() {
             </div>
           </div>
           <div className="flex items-center space-x-2 mt-4 text-xs text-slate-400">
-            <span className="text-violet-600 font-semibold font-mono">Header Verified</span>
-            <span>Enterprise integrations active</span>
+            <span className="text-violet-600 font-semibold font-mono">Header Parsed</span>
+            <span>Sample admin data</span>
           </div>
         </motion.div>
 

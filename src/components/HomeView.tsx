@@ -18,12 +18,10 @@ import {
   RefreshCcw, 
   Lock,
   ChevronRight,
-  Star,
   Layers,
   CheckCircle2
 } from 'lucide-react';
 import { ActiveView } from '../types';
-import { TESTIMONIALS } from '../data/mockData';
 import { updateSeoMetadata } from '../utils/seo';
 import SeoInternalLinks from './seo/SeoInternalLinks';
 import Hero3DDocument from './3d/Hero3DDocument';
@@ -40,7 +38,7 @@ export default function HomeView({ setView }: HomeViewProps) {
   React.useEffect(() => {
     updateSeoMetadata({
       title: 'StatementAI | AI Bank Statement Converter to Excel, CSV & JSON',
-      description: 'Convert PDF bank statements to Excel, CSV, or JSON instantly with 99.5% accuracy. Secure, private, multi-currency statement conversion for accountants and businesses worldwide.',
+      description: 'Convert PDF bank statements to Excel, CSV, or JSON with layout-aware AI extraction. Supports scanned and password-protected statements. Always check totals against your statement before filing.',
       canonicalPath: '/',
       keywords: 'AI bank statement converter, bank statement converter, AI bank statement, AI bank statement generator, bank statement engine, PDF to Excel bank statement, bank statement to CSV, extract transactions from PDF, online statement converter'
     });
@@ -116,7 +114,7 @@ l.parentNode.insertBefore(s, l);
               </h1>
               
               <p className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
-                Stop manually typing transactions. Our layout-aware AI digitizes any PDF statement in 10 seconds with 99.5% accuracy. Secure, compliant, and ready for accounting.
+                Stop manually typing transactions. Our layout-aware AI reads your PDF statement and turns it into clean spreadsheet rows you can check, edit, and use for accounting.
               </p>
 
               <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
@@ -141,7 +139,7 @@ l.parentNode.insertBefore(s, l);
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <Lock className="h-4 w-4 text-blue-500" />
-                  <span>256-bit encrypted bank security</span>
+                  <span>Encrypted HTTPS transfer</span>
                 </span>
               </div>
             </div>
@@ -173,20 +171,20 @@ l.parentNode.insertBefore(s, l);
           
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12 relative z-10 text-center">
             <div className="space-y-1">
-              <p className="text-4xl md:text-5xl font-display font-bold text-white tracking-tight">5M+</p>
-              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Transactions Parsed</p>
+              <p className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight">Excel · CSV · JSON</p>
+              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Output Formats</p>
             </div>
             <div className="space-y-1">
-              <p className="text-4xl md:text-5xl font-display font-bold text-blue-400 tracking-tight">99.5%</p>
-              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">OCR Precision Rate</p>
+              <p className="text-3xl md:text-4xl font-display font-bold text-blue-400 tracking-tight">Scanned PDFs</p>
+              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Input Supported</p>
             </div>
             <div className="space-y-1">
-              <p className="text-4xl md:text-5xl font-display font-bold text-white tracking-tight">10,000+</p>
-              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Global Banks Supported</p>
+              <p className="text-3xl md:text-4xl font-display font-bold text-white tracking-tight">Password PDFs</p>
+              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Unlocked For Conversion</p>
             </div>
             <div className="space-y-1">
-              <p className="text-4xl md:text-5xl font-display font-bold text-blue-400 tracking-tight">&lt; 10s</p>
-              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Average Process Time</p>
+              <p className="text-3xl md:text-4xl font-display font-bold text-blue-400 tracking-tight">Multi-Page</p>
+              <p className="text-xs md:text-sm text-slate-400 font-medium uppercase tracking-wider">Statements Supported</p>
             </div>
           </div>
         </div>
@@ -202,7 +200,7 @@ l.parentNode.insertBefore(s, l);
             How Simple Is Bank Statement Conversion?
           </h2>
           <p className="text-slate-600 text-base leading-relaxed">
-            Convert statements in four effortless steps. Our intelligent ledger layout engine validates all balances for you.
+            Convert statements in four simple steps. Our layout-aware engine extracts dates, descriptions, debits, credits, and balances into clean rows.
           </p>
         </div>
 
@@ -211,7 +209,7 @@ l.parentNode.insertBefore(s, l);
             {
               step: '01',
               title: 'Upload Bank PDFs',
-              desc: 'Drag & drop single or multi-page bank PDFs. StatementAI supports over 10,000 banks.',
+              desc: 'Drag & drop single or multi-page bank PDFs downloaded from net banking, email, or a scan.',
               icon: Zap,
               color: 'bg-amber-100 text-amber-800'
             },
@@ -225,7 +223,7 @@ l.parentNode.insertBefore(s, l);
             {
               step: '03',
               title: 'Reconcile & Audit',
-              desc: 'Our double-entry parser matches ending sums with your transaction logs for zero errors.',
+              desc: 'Review the extracted rows and compare totals against your statement before downloading.',
               icon: FileCheck,
               color: 'bg-purple-100 text-purple-800'
             },
@@ -277,8 +275,8 @@ l.parentNode.insertBefore(s, l);
                 icon: Table
               },
               {
-                title: "Volatile Zero-Storage Mode",
-                desc: "Enable our strict HIPAA/SOC2 mode. Transactions are parsed in RAM and permanently deleted immediately after download.",
+                title: "Processed In Memory",
+                desc: "Your statement is processed to extract its transactions into a spreadsheet. Passwords you enter are used only to unlock your file for conversion.",
                 icon: Lock
               },
               {
@@ -287,8 +285,8 @@ l.parentNode.insertBefore(s, l);
                 icon: Sparkles
               },
               {
-                title: "Balance Validation Audit",
-                desc: "Our engine executes automatic accounting balance checks: Starting Balance + Deposits - Withdrawals = Ending Balance.",
+                title: "Totals You Can Check",
+                desc: "The converter totals your deposits and withdrawals so you can compare them against the balances printed on your statement before you file anything.",
                 icon: ShieldCheck
               },
               {
@@ -443,46 +441,6 @@ l.parentNode.insertBefore(s, l);
             </div>
 
           </div>
-        </div>
-      </section>
-
-      {/* 8. Client Testimonials */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
-        <div className="text-center max-w-3xl mx-auto space-y-3">
-          <span className="text-xs font-bold text-blue-600 uppercase tracking-widest font-mono">Testimonials</span>
-          <h2 className="font-display font-bold text-3xl md:text-4xl text-slate-900 tracking-tight">
-            Trusted By CPAs, Auditors, and Small Businesses
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {TESTIMONIALS.map((t, idx) => (
-            <div key={idx} className="bg-white rounded-3xl p-8 border border-slate-200/80 shadow-xs flex flex-col justify-between hover:shadow-xl hover:border-blue-200 transition-all duration-300">
-              <div className="space-y-4">
-                <div className="flex text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="h-4.5 w-4.5 fill-amber-400" />
-                  ))}
-                </div>
-                <p className="text-sm text-slate-600 leading-relaxed italic">
-                  "{t.quote}"
-                </p>
-              </div>
-              
-              <div className="flex items-center space-x-3.5 pt-6 border-t border-slate-100 mt-6">
-                <img
-                  src={t.avatar}
-                  alt={t.author}
-                  referrerPolicy="no-referrer"
-                  className="h-11 w-11 rounded-full object-cover border border-slate-200"
-                />
-                <div>
-                  <h5 className="font-semibold text-sm text-slate-900">{t.author}</h5>
-                  <p className="text-xs text-slate-400">{t.role}</p>
-                </div>
-              </div>
-            </div>
-          ))}
         </div>
       </section>
 

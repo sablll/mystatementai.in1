@@ -57,7 +57,7 @@ export default function FreePdfConverterView({ setView }: FreePdfConverterViewPr
     // Under 160 characters
     const descMeta = getOrCreateMeta('name', 'description');
     const originalDesc = descMeta.getAttribute('content');
-    descMeta.setAttribute('content', 'Convert bank statement PDFs to Excel, CSV, or JSON instantly. 100% free, no login required. Private, secure, AI-powered extraction with 99.5% accuracy.');
+    descMeta.setAttribute('content', 'Convert bank statement PDFs to Excel, CSV, or JSON. No login required. AI-powered layout-aware extraction for digital, scanned, and password-protected statements.');
 
     const ogTitle = getOrCreateMeta('property', 'og:title');
     const originalOgTitle = ogTitle.getAttribute('content');
@@ -82,7 +82,7 @@ export default function FreePdfConverterView({ setView }: FreePdfConverterViewPr
           "@id": "https://www.mystatementai.in/free-pdf-bank-statement-converter#webapp",
           "name": "Free PDF Bank Statement Converter",
           "url": "https://www.mystatementai.in/free-pdf-bank-statement-converter",
-          "description": "Convert PDF bank statements into Excel, CSV, or JSON format. Features zero-login extraction, optical layout recognition, and bank-grade SSL data encryption.",
+          "description": "Convert PDF bank statements into Excel, CSV, or JSON format. Features no-login extraction, layout-aware AI reading, and encrypted HTTPS transfer.",
           "applicationCategory": "FinanceApplication",
           "operatingSystem": "All",
           "browserRequirements": "Requires HTML5",
@@ -126,12 +126,12 @@ export default function FreePdfConverterView({ setView }: FreePdfConverterViewPr
             {
               "@type": "Question",
               "name": "Is my confidential financial information safe?",
-              "text": "Data privacy is our core mandate. We use bank-grade 256-bit SSL encryption to transmit files. All parsing occurs dynamically inside RAM-only sandbox environments. Your financial files are completely purged from memory immediately after conversion is complete."
+              "text": "Files are transferred over encrypted HTTPS connections and processed in memory to extract the transactions into a spreadsheet. Passwords you enter are used only to unlock your file for conversion."
             },
             {
               "@type": "Question",
               "name": "Which global banks does this converter support?",
-              "text": "We support thousands of financial institutions globally. This includes prominent US banks like Chase, Bank of America, Wells Fargo, Citi; UK banks like HSBC, Barclays, Lloyds; Indian banks like SBI, HDFC, ICICI, Axis; and standard multi-currency international structures."
+              "text": "The converter reads standard statement table layouts used by banks in India and internationally — for example SBI, HDFC, ICICI, and Axis in India, and major US and UK banks. If your bank's layout converts oddly, tell us and we will look into it."
             },
             {
               "@type": "Question",
@@ -203,11 +203,11 @@ export default function FreePdfConverterView({ setView }: FreePdfConverterViewPr
     },
     {
       q: "Is my confidential financial information safe?",
-      a: "Data privacy is our core mandate. We use bank-grade 256-bit SSL encryption to transmit files. All parsing occurs dynamically inside RAM-only sandbox environments. Your financial files are completely purged from memory immediately after conversion is complete."
+      a: "Files are transferred over encrypted HTTPS connections and processed in memory to extract the transactions into a spreadsheet. Passwords you enter are used only to unlock your file for conversion."
     },
     {
       q: "Which global banks does this converter support?",
-      a: "We support thousands of financial institutions globally. This includes prominent US banks like Chase, Bank of America, Wells Fargo, Citi; UK banks like HSBC, Barclays, Lloyds; Indian banks like SBI, HDFC, ICICI, Axis; and standard multi-currency international structures."
+      a: "The converter reads standard statement table layouts used by banks in India and internationally — for example SBI, HDFC, ICICI, and Axis in India, and major US and UK banks. If your bank's layout converts oddly, tell us and we will look into it."
     },
     {
       q: "How are transactions categorized?",
@@ -275,11 +275,11 @@ export default function FreePdfConverterView({ setView }: FreePdfConverterViewPr
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <Lock className="h-4 w-4 text-blue-500" />
-                  <span>RAM-Only File Purging</span>
+                  <span>Processed In Memory</span>
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <CheckCircle2 className="h-4 w-4 text-blue-500" />
-                  <span>99.5% Column Match</span>
+                  <span>Clean Column Layout</span>
                 </span>
               </div>
             </div>

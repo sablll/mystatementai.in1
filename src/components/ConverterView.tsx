@@ -154,7 +154,7 @@ export default function ConverterView({ disableSeoSync = false }: ConverterViewP
     'Performing high-fidelity optical text extraction...',
     'Identifying credit and debit transaction bounds...',
     'Re-assembling multi-page transaction structures...',
-    'Running double-entry reconciliation audit...',
+    'Totalling deposits and withdrawals...',
     'Applying AI category labels to merchant descriptions...',
     'Finalizing structural ledgers...'
   ];
@@ -780,7 +780,7 @@ Ask me any natural language questions about your expenditures, category splits, 
 
       setParsingLogs(prev => [
         ...prev,
-        "Double-entry ledger match verified...",
+        "Summarizing deposits and withdrawals...",
         "Applying AI category labels to merchant descriptions...",
         "Reconciliation complete! Statement parsed successfully."
       ]);
@@ -1226,12 +1226,12 @@ Ask me any natural language questions about your expenditures, category splits, 
             />
             <span className="text-xs font-semibold text-slate-700 flex items-center space-x-1">
               <Lock className="h-3.5 w-3.5 text-blue-500" />
-              <span>Zero-Storage Mode (Volatile processing)</span>
+              <span>In-Memory Processing</span>
             </span>
           </label>
           <span className="text-xs bg-emerald-50 text-emerald-700 px-2.5 py-0.5 rounded-full border border-emerald-100 font-semibold flex items-center space-x-1">
             <span className="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
-            <span>Secure End-To-End</span>
+            <span>Encrypted HTTPS</span>
           </span>
         </div>
       </div>
@@ -2248,7 +2248,7 @@ Ask me any natural language questions about your expenditures, category splits, 
                             <h3 className={`font-display font-bold text-sm ${chatDarkMode ? 'text-white' : 'text-slate-800'}`}>
                               AI Premium Financial Agent
                             </h3>
-                            <p className="text-[10px] text-slate-400">Powered by Gemini 3.5 Flash • Zero-Storage Privacy</p>
+                            <p className="text-[10px] text-slate-400">Powered by Google Gemini • In-Memory Processing</p>
                           </div>
                         </div>
                         
@@ -2630,7 +2630,7 @@ Ask me any natural language questions about your expenditures, category splits, 
                     {/* Zero-Storage Guard footer message */}
                     <div className="flex items-center justify-center space-x-1.5 text-[10px] text-slate-400 font-medium">
                       <Lock className="h-3 w-3 text-slate-400 shrink-0" />
-                      <span>🔒 Zero-Storage Privacy: All chats & sheets are kept strictly in-memory</span>
+                      <span>🔒 Privacy: chats & sheets are kept in this tab's memory</span>
                     </div>
                   </div>
 

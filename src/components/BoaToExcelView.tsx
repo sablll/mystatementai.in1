@@ -55,7 +55,7 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
 
     const ogDesc = getOrCreateMeta('property', 'og:description');
     const originalOgDesc = ogDesc.getAttribute('content');
-    ogDesc.setAttribute('content', 'Instantly parse Bank of America PDF statements, credit card ledgers, and cash summaries to Excel with 99.5% accuracy. No credit card required.');
+    ogDesc.setAttribute('content', 'Parse Bank of America PDF statements, credit card ledgers, and cash summaries into Excel, CSV, or JSON. No credit card required.');
 
     const ogUrl = getOrCreateMeta('property', 'og:url');
     const originalOgUrl = ogUrl.getAttribute('content');
@@ -83,7 +83,7 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
           },
           "featureList": [
             "Bank of America specialized PDF layout parsing",
-            "Bank-grade SSL transmission security",
+            "Encrypted HTTPS transmission",
             "Instant multi-format Excel, CSV, and JSON download",
             "Automatic transaction tax categorization"
           ]
@@ -145,7 +145,7 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
     },
     {
       q: "Will my confidential financial data be safe and secure?",
-      a: "Absolutely. We employ bank-grade security protocols. All file transmissions are encrypted using 256-bit SSL, and statements are processed completely in sandboxed RAM-only containers. Your bank credentials, transaction history, and customer details are never logged, stored, or shared with third parties."
+      a: "Files are transferred over encrypted HTTPS connections and processed in memory to extract the transactions into a spreadsheet. Passwords you enter are used only to unlock your file for conversion. We do not sell your statements."
     },
     {
       q: "Can I import the converted Excel sheets directly into QuickBooks or Xero?",
@@ -209,7 +209,7 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
                 </span>
                 <span className="flex items-center space-x-1.5">
                   <Lock className="h-4 w-4 text-blue-500" />
-                  <span>AES-255 military grade security</span>
+                  <span>Encrypted HTTPS transfer</span>
                 </span>
               </div>
             </div>
@@ -394,9 +394,9 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
               <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg w-fit">
                 <CheckCircle2 className="h-5 w-5" />
               </div>
-              <h3 className="font-display font-bold text-lg text-white">99.5% Parsing Accuracy</h3>
+              <h3 className="font-display font-bold text-lg text-white">Layout-Aware Parsing</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
-                No more missed rows or truncated text fields. StatementAI reconstructs the full ledger structure with high mathematical consistency, matching your original Bank of America monthly PDF perfectly.
+                StatementAI reads the statement table layout — dates, descriptions, debits, credits, and balances — and rebuilds it as clean spreadsheet rows. Always check the result against your original PDF before filing.
               </p>
             </div>
 
@@ -405,9 +405,9 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
               <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg w-fit">
                 <Lock className="h-5 w-5" />
               </div>
-              <h3 className="font-display font-bold text-lg text-white">Bank-Grade Confidentiality</h3>
+              <h3 className="font-display font-bold text-lg text-white">Processed In Memory</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
-                Security is our foundation. Files are uploaded via Secure Socket Layer (SSL) and decrypted dynamically in isolated volatile RAM. Your transactional details are never cached or logged on our servers.
+                Files are uploaded over encrypted HTTPS and processed in memory to extract the transactions. Your statement is not saved as a document on our server.
               </p>
             </div>
 
@@ -416,9 +416,9 @@ export default function BoaToExcelView({ setView }: BoaToExcelViewProps) {
               <div className="p-2.5 bg-blue-500/10 text-blue-400 rounded-lg w-fit">
                 <Clock className="h-5 w-5" />
               </div>
-              <h3 className="font-display font-bold text-lg text-white">Instant 10-Second OCR</h3>
+              <h3 className="font-display font-bold text-lg text-white">No Manual Typing</h3>
               <p className="text-sm text-slate-400 leading-relaxed">
-                Manually digitizing statements is slow and error-prone. Our cloud parser processes multiple PDF pages in a split second, cutting hours of manual spreadsheet bookkeeping down to a simple, clean click.
+                Manually digitizing statements is slow and error-prone. Upload the PDF, review the extracted rows, and download — instead of typing every transaction by hand.
               </p>
             </div>
 
