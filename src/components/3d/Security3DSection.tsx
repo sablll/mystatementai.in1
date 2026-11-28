@@ -37,15 +37,15 @@ export default function Security3DSection({ setView }: Security3DSectionProps) {
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center space-x-2 bg-emerald-950/60 border border-emerald-500/30 px-3 py-1.5 rounded-full text-xs font-semibold text-emerald-400 font-mono">
               <ShieldCheck className="h-4 w-4" />
-              <span>SOC2 Architecture & AES-256 Security</span>
+              <span>Encrypted HTTPS Transfer</span>
             </div>
 
             <h2 className="font-display font-bold text-3xl sm:text-4xl text-white tracking-tight leading-tight">
-              Institutional-Grade Security for Sensitive Financial Data
+              How Your Statement Data Is Handled
             </h2>
 
             <p className="text-slate-300 text-sm sm:text-base leading-relaxed">
-              We know financial statements contain confidential personal and corporate transaction records. StatementAI is built from the ground up with strict zero-knowledge architectures.
+              Financial statements contain confidential transaction records. Your statement is processed to extract its transactions into a spreadsheet — here is exactly how.
             </p>
 
             {/* 4 Security Pillars */}
@@ -56,10 +56,10 @@ export default function Security3DSection({ setView }: Security3DSectionProps) {
                   <div className="w-8 h-8 rounded-lg bg-blue-950/70 border border-blue-800/50 flex items-center justify-center">
                     <Cpu className="h-4 w-4 text-blue-400" />
                   </div>
-                  <h3 className="font-semibold text-sm text-white">Volatile RAM Processing</h3>
+                  <h3 className="font-semibold text-sm text-white">Processed In Memory</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Documents are parsed in transient memory. No raw bank PDFs are ever permanently stored or used to train external models.
+                  Documents are processed in memory to extract transactions. Your file is not saved as a document on our server.
                 </p>
               </div>
 
@@ -68,10 +68,10 @@ export default function Security3DSection({ setView }: Security3DSectionProps) {
                   <div className="w-8 h-8 rounded-lg bg-emerald-950/70 border border-emerald-800/50 flex items-center justify-center">
                     <Lock className="h-4 w-4 text-emerald-400" />
                   </div>
-                  <h3 className="font-semibold text-sm text-white">256-Bit TLS In-Transit</h3>
+                  <h3 className="font-semibold text-sm text-white">Encrypted HTTPS Transfer</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Military-grade TLS 1.3 encryption secures every byte uploaded and downloaded from your workstation.
+                  Files move over encrypted HTTPS (TLS) connections between your browser and our server.
                 </p>
               </div>
 
@@ -83,7 +83,7 @@ export default function Security3DSection({ setView }: Security3DSectionProps) {
                   <h3 className="font-semibold text-sm text-white">Encrypted PDF Support</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Unlock password-protected statements securely. Passwords are never sent across servers or logged.
+                  Password-protected statements are supported. Passwords you enter are used only to unlock your file for conversion.
                 </p>
               </div>
 
@@ -92,10 +92,10 @@ export default function Security3DSection({ setView }: Security3DSectionProps) {
                   <div className="w-8 h-8 rounded-lg bg-amber-950/70 border border-amber-800/50 flex items-center justify-center">
                     <EyeOff className="h-4 w-4 text-amber-400" />
                   </div>
-                  <h3 className="font-semibold text-sm text-white">PII Masking & Privacy</h3>
+                  <h3 className="font-semibold text-sm text-white">Check Before You Download</h3>
                 </div>
                 <p className="text-xs text-slate-400 leading-relaxed">
-                  Automatic redaction filters mask account numbers and sensitive beneficiary identifiers in one click.
+                  Preview every extracted row and compare totals against your statement before exporting — AI can misread low-quality scans.
                 </p>
               </div>
 
@@ -150,30 +150,30 @@ export default function Security3DSection({ setView }: Security3DSectionProps) {
                   <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-700/80 flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <CheckCircle className="h-4 w-4 text-emerald-400" />
-                      <span className="text-xs font-semibold text-slate-200">Zero Document Storage</span>
+                      <span className="text-xs font-semibold text-slate-200">Processed In Memory</span>
                     </div>
                     <span className="font-mono text-[10px] text-emerald-400 bg-emerald-950/60 px-2 py-0.5 rounded border border-emerald-800/50">
-                      ENFORCED
+                      FOR CONVERSION
                     </span>
                   </div>
 
                   <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-700/80 flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <CheckCircle className="h-4 w-4 text-blue-400" />
-                      <span className="text-xs font-semibold text-slate-200">TLS 1.3 Transport</span>
+                      <span className="text-xs font-semibold text-slate-200">HTTPS Transfer</span>
                     </div>
                     <span className="font-mono text-[10px] text-blue-400 bg-blue-950/60 px-2 py-0.5 rounded border border-blue-800/50">
-                      256-BIT
+                      ENCRYPTED
                     </span>
                   </div>
 
                   <div className="bg-slate-900/90 rounded-xl p-3 border border-slate-700/80 flex items-center justify-between">
                     <div className="flex items-center space-x-2">
                       <CheckCircle className="h-4 w-4 text-purple-400" />
-                      <span className="text-xs font-semibold text-slate-200">Ephemeral Memory OCR</span>
+                      <span className="text-xs font-semibold text-slate-200">Password-Protected PDFs</span>
                     </div>
                     <span className="font-mono text-[10px] text-purple-400 bg-purple-950/60 px-2 py-0.5 rounded border border-purple-800/50">
-                      AUTO-PURGE
+                      SUPPORTED
                     </span>
                   </div>
                 </div>

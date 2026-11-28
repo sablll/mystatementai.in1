@@ -145,7 +145,7 @@ export default function AiProcessingPipeline3D({ onStartConverting }: AiProcessi
                 </div>
               </div>
               <div className="text-[10px] font-mono text-emerald-700 bg-emerald-50 p-1.5 rounded border border-emerald-200/60 flex items-center justify-between">
-                <span>99.5% Neural OCR</span>
+                <span>Layout-Aware OCR</span>
                 <span className="font-bold">Active</span>
               </div>
             </div>

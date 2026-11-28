@@ -125,7 +125,7 @@ export default function Hero3DDocument({ onStartConverting }: Hero3DDocumentProp
               <div>
                 <div className="flex items-center space-x-1.5">
                   <span className="font-display font-bold text-sm text-slate-900">GLOBAL COMMERCIAL BANK</span>
-                  <span className="bg-emerald-100 text-emerald-700 text-[9px] font-bold px-1.5 py-0.5 rounded font-mono">VERIFIED</span>
+                  <span className="bg-emerald-100 text-emerald-700 text-[9px] font-bold px-1.5 py-0.5 rounded font-mono">SAMPLE</span>
                 </div>
                 <span className="text-[10px] text-slate-400 font-mono">ACCOUNT: •••• 8492 • USD</span>
               </div>
@@ -193,7 +193,7 @@ export default function Hero3DDocument({ onStartConverting }: Hero3DDocumentProp
           >
             <div className="flex items-center space-x-1.5 text-slate-500 font-medium text-[11px]">
               <Lock className="h-3.5 w-3.5 text-blue-600" />
-              <span>256-Bit Encrypted Memory</span>
+              <span>Encrypted HTTPS Transfer</span>
             </div>
             <div className="flex items-center space-x-1 font-mono text-[10px]">
               <span className="bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded font-bold">
@@ -219,7 +219,7 @@ export default function Hero3DDocument({ onStartConverting }: Hero3DDocumentProp
           <Sparkles className="h-4 w-4 text-blue-200 animate-spin" style={{ animationDuration: '6s' }} />
           <div>
             <p className="text-[10px] uppercase tracking-wider text-blue-200 font-bold font-mono">OCR Engine</p>
-            <p className="text-xs font-bold whitespace-nowrap">99.5% Layout Precision</p>
+            <p className="text-xs font-bold whitespace-nowrap">Layout-Aware Reading</p>
           </div>
         </div>
 
