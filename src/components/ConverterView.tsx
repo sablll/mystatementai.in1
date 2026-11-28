@@ -561,8 +561,10 @@ Ask me any natural language questions about your expenditures, category splits, 
     });
   };
 
-  // Helper: extract raw text from PDF
-  const extractTextFromPdf = async (file: File, password?: string): Promise<string> => {
+  // Helper: extract text + positioned items from PDF.
+  // Positions let the server-side free parser reconstruct table columns
+  // without any AI call; the line-structured text is the fallback input.
+  const extractTextFromPdf = async (file: File, password?: string): Promise<{ text: string; items: any[] }> => {
     return new Promise((resolve, reject) => {
       const reader = new FileReader();
       reader.onload = async () => {
@@ -575,13 +577,40 @@ Ask me any natural language questions about your expenditures, category splits, 
           });
           const pdf = await loadingTask.promise;
           let fullText = '';
+          const allItems: any[] = [];
           for (let i = 1; i <= pdf.numPages; i++) {
             const page = await pdf.getPage(i);
             const textContent = await page.getTextContent();
-            const pageText = textContent.items.map((item: any) => item.str).join(' ');
-            fullText += `--- PAGE ${i} ---\n${pageText}\n`;
+            const pageItems = (textContent.items || []).filter((item: any) => item && typeof item.str === 'string' && item.str.trim().length > 0);
+            for (const item of pageItems) {
+              const t = item.transform || [1, 0, 0, 1, 0, 0];
+              allItems.push({ page: i, x: t[4], y: t[5], width: item.width || 0, height: item.height || Math.abs(t[3]) || 0, str: item.str });
+            }
+            // Rebuild visual lines: group by baseline y, sort by x
+            const sorted = pageItems.slice().sort((a: any, b: any) => (b.transform[5] - a.transform[5]) || (a.transform[4] - b.transform[4]));
+            const lines: string[] = [];
+            let current: any[] = [];
+            let currentY = NaN;
+            const flush = () => {
+              if (!current.length) return;
+              lines.push(current.slice().sort((a: any, b: any) => a.transform[4] - b.transform[4]).map((it: any) => it.str.trim()).join('\t'));
+              current = [];
+            };
+            for (const item of sorted) {
+              const y = item.transform[5];
+              if (current.length === 0 || Math.abs(y - currentY) <= 2.5) {
+                if (current.length === 0) currentY = y;
+                current.push(item);
+              } else {
+                flush();
+                currentY = y;
+                current.push(item);
+              }
+            }
+            flush();
+            fullText += `--- PAGE ${i} ---\n${lines.join('\n')}\n`;
           }
-          resolve(fullText);
+          resolve({ text: fullText, items: allItems });
         } catch (error: any) {
           reject(error);
         }
@@ -659,11 +688,14 @@ Ask me any natural language questions about your expenditures, category splits, 
 
         let textData = '';
         let base64Data = '';
+        let pdfItems: any[] = [];
         const mimeType = file.type || 'application/pdf';
 
         if (mimeType === 'application/pdf') {
           try {
-            textData = await extractTextFromPdf(file, password);
+            const extracted = await extractTextFromPdf(file, password);
+            textData = extracted.text;
+            pdfItems = extracted.items;
           } catch (extractErr: any) {
             if (extractErr.name === 'PasswordException') {
               throw new Error(`The password provided for "${file.name}" was incorrect.`);
@@ -696,6 +728,7 @@ Ask me any natural language questions about your expenditures, category splits, 
             base64Data,
             mimeType,
             fileName: file.name,
+            pdfItems,
           }),
         });
 
