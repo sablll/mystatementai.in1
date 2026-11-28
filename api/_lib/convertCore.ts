@@ -11,8 +11,8 @@
  * whether the free parser can answer first.
  */
 
-import { parseStatementItems, parseStatementText, type ParsedStatement, type PdfTextItem } from "./statementParser";
-import { extractPdfItems, PdfPasswordError } from "./pdfText";
+import { parseStatementItems, parseStatementText, type ParsedStatement, type PdfTextItem } from "./statementParser.js";
+import { extractPdfItems, PdfPasswordError } from "./pdfText.js";
 
 export { PdfPasswordError };
 

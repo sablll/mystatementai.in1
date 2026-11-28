@@ -9,7 +9,7 @@
  */
 
 import path from "path";
-import type { PdfTextItem } from "./statementParser";
+import type { PdfTextItem } from "./statementParser.js";
 
 export class PdfPasswordError extends Error {
   code: "PASSWORD_REQUIRED" | "PASSWORD_INCORRECT";
